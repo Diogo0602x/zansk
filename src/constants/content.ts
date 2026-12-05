@@ -76,6 +76,14 @@ export const culture = [
 
 export const testimonials = [
   {
+    name: "Villa Paraíso",
+    role: "Chácaras rurais em Alexânia (GO)",
+    image: "/reviews/marca-villa-paraiso.webp",
+    imageClass: "bg-cerrado object-contain p-1",
+    caseSlug: "villa-paraiso",
+    text: "A Zansk fez um trabalho incrível e trouxe uma inovação que não imaginávamos: o Villa Paraíso ficou mais limpo, interativo e imersivo, muito além do que esperávamos.",
+  },
+  {
     name: "Dr. Emmanuel Nascimento",
     role: "Advogado",
     image: "/reviews/foto-emmanuel.webp",

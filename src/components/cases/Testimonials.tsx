@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function Testimonials() {
   return (
-    <ul className="grid gap-5 md:grid-cols-2">
+    <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {testimonials.map((item) => (
         <li key={item.name} className="glass flex flex-col rounded-[1.75rem] p-6 sm:p-8">
           <blockquote className="text-lg leading-relaxed">
