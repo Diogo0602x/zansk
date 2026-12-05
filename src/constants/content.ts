@@ -3,33 +3,39 @@
 
 export const services = [
   {
+    slug: "sites",
     title: "Desenvolvimento de sites",
     description:
       "Do conteúdo à publicação: um site feito para o seu público e para gerar conversa.",
     highlights: ["UX/UI Design", "Next.js", "SEO"],
   },
   {
+    slug: "redesign",
     title: "Refazer um site",
     description:
       "Redesign de um site que já existe, com nova apresentação e informações mais claras.",
     highlights: ["Revisão de conteúdo", "Novo visual", "Celular e computador"],
   },
   {
+    slug: "rebranding",
     title: "Rebranding",
     description: "Uma nova fase para a marca, com a identidade aplicada à presença digital.",
     highlights: ["Identidade visual", "Paleta e tipografia", "Aplicação no site"],
   },
   {
+    slug: "sistemas",
     title: "Sistemas e aplicativos",
     description: "Sistemas web, painéis e aplicativos sob medida para o seu processo.",
     highlights: ["Painéis administrativos", "APIs e backend", "Apps móveis"],
   },
   {
+    slug: "terceirizado",
     title: "Desenvolvedor terceirizado",
     description: "Um desenvolvedor para reforçar o seu time ou conduzir um projeto específico.",
     highlights: ["Reforço de time", "Por projeto", "Code review"],
   },
   {
+    slug: "consultoria",
     title: "Consultoria de TI",
     description:
       "Orientação para decidir arquitetura, tecnologia e próximos passos, com atenção à qualidade.",
@@ -37,17 +43,24 @@ export const services = [
   },
 ] as const;
 
+export const processPhases = ["Entender", "Construir", "Lançar e evoluir"] as const;
+
 export const processSteps = [
   {
     title: "Diagnóstico",
+    phase: 0,
     description: "Entendemos o contexto, o objetivo e o público do projeto.",
   },
-  { title: "Planejamento", description: "Definimos escopo, cronograma e tecnologias." },
-  { title: "UX/UI", description: "Criamos wireframes, protótipos e design system." },
-  { title: "Desenvolvimento", description: "Codificamos com qualidade, testes e boas práticas." },
-  { title: "Testes", description: "Validamos funcionalidade, desempenho e segurança." },
-  { title: "Deploy", description: "Colocamos em produção e acompanhamos." },
-  { title: "Evolução", description: "Melhoramos continuamente a partir do uso real." },
+  { title: "Planejamento", phase: 0, description: "Definimos escopo, cronograma e tecnologias." },
+  { title: "UX/UI", phase: 1, description: "Criamos wireframes, protótipos e design system." },
+  {
+    title: "Desenvolvimento",
+    phase: 1,
+    description: "Codificamos com qualidade, testes e boas práticas.",
+  },
+  { title: "Testes", phase: 1, description: "Validamos funcionalidade, desempenho e segurança." },
+  { title: "Deploy", phase: 2, description: "Colocamos em produção e acompanhamos." },
+  { title: "Evolução", phase: 2, description: "Melhoramos continuamente a partir do uso real." },
 ] as const;
 
 export const processBenefits = [
