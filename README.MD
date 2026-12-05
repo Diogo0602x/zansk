@@ -1,169 +1,73 @@
-# Zansk Tech - Website Institucional
+# Zansk Tech: site institucional
 
-Website institucional da Zansk Tech, uma empresa de desenvolvimento de produtos digitais. Projeto construído com Next.js 16, React 19, TypeScript e Tailwind CSS.
+Site da Zansk Tech, estúdio de produtos digitais. Os três cases reais (Villa Paraíso, Emmanuel Nascimento e O Cinzento) são o centro do site, e o objetivo é levar o visitante a iniciar uma conversa.
 
-## 🚀 Tecnologias
+## Stack
 
-- **Next.js 16** - Framework React com App Router
-- **React 19** - Biblioteca para interfaces
-- **TypeScript** - Tipagem estática
-- **Tailwind CSS** - Estilização utilitária
-- **React Icons** - Biblioteca de ícones
+- Next.js 16.1.6 (App Router) e React 19
+- TypeScript e Tailwind CSS 3
+- GSAP + ScrollTrigger (só na paralaxe do hero, carregado sob demanda)
+- react-icons, clsx, tailwind-merge
 
-## 📋 Pré-requisitos
+## Como rodar
 
-- Node.js 22.x ou superior
-- npm ou yarn
+Requer Node.js 22 ou superior.
 
-## 🔧 Instalação
-
-1. Clone o repositório:
-```bash
-git clone https://github.com/Diogo0602x/zansk.git
-cd zansk
-```
-
-2. Instale as dependências:
 ```bash
 npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-3. Configure as variáveis de ambiente:
-```bash
-cp .env .env.local
-```
+### Variáveis de ambiente (opcionais)
 
-Edite o arquivo `.env.local` com suas informações:
+Os contatos têm valor padrão em `src/constants/contact.ts`. Para trocar, crie um `.env.local` (fora do Git):
+
 ```env
-NEXT_PUBLIC_WHATSAPP_NUMBER="seu_numero_aqui"
+NEXT_PUBLIC_WHATSAPP_NUMBER="5500000000000"
 NEXT_PUBLIC_LINKEDIN_URL="https://www.linkedin.com/company/zansk"
-NEXT_PUBLIC_EMAIL="seu_email_aqui"
+NEXT_PUBLIC_EMAIL="contato@exemplo.com"
 ```
 
-## 🏃‍♂️ Executando o projeto
-
-### Modo desenvolvimento
-```bash
-npm run dev
-```
-
-Acesse [http://localhost:3000](http://localhost:3000)
-
-### Build para produção
-```bash
-npm run build
-npm start
-```
-
-## 📁 Estrutura do Projeto
-
-```
-zansk/
-├── public/              # Imagens e assets públicos
-│   ├── home/
-│   ├── about/
-│   ├── services/
-│   ├── team/
-│   ├── reviews/
-│   ├── cases/
-│   ├── processes/
-│   └── contact/
-├── src/
-│   ├── app/            # Páginas (App Router)
-│   │   ├── about/
-│   │   ├── cases/
-│   │   ├── contact/
-│   │   ├── processes/
-│   │   ├── reviews/
-│   │   ├── services/
-│   │   ├── team/
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   ├── components/     # Componentes reutilizáveis
-│   │   └── ui/
-│   └── constants/      # Conteúdo e configurações
-│       ├── siteContent.ts
-│       └── contact.ts
-└── TIPS.md            # Guia de boas práticas
-```
-
-## 📝 Editando Conteúdo
-
-Todo o conteúdo do site está centralizado em `src/constants/siteContent.ts`. Para alterar textos, títulos ou descrições, edite este arquivo.
-
-**Exemplo:**
-```typescript
-// src/constants/siteContent.ts
-export const siteContent = {
-  pages: {
-    home: {
-      content: {
-        headline: "Seu novo título aqui",
-        subheadline: "Seu novo subtítulo",
-      }
-    }
-  }
-}
-```
-
-## 🖼️ Adicionando Imagens
-
-1. Adicione a imagem em `public/[page]/`
-2. Registre o path em `src/constants/siteContent.ts`
-3. Use nas páginas através do objeto de conteúdo
-
-**Exemplo:**
-```typescript
-// siteContent.ts
-images: {
-  minhaImagem: "/home/minha-imagem.png"
-}
-
-// page.tsx
-<Image
-  src={homeContent.images.minhaImagem}
-  alt="Descrição"
-  fill
-/>
-```
-
-## 🛠️ Scripts Disponíveis
+## Verificações
 
 ```bash
-# Desenvolvimento
-npm run dev
-
-# Build de produção
-npm run build
-
-# Iniciar servidor de produção
-npm start
-
-# Lint
 npm run lint
-
-# Formatar código
+npm run typecheck
+npm run check      # lint, tipos e build
 npm run format
 ```
 
-## ✅ Checklist antes de Commitar
+O `next build` reescreve `next-env.d.ts`: restaure o arquivo antes de commitar.
 
-- [ ] `npm run lint` sem erros
-- [ ] `npx tsc --noEmit` sem erros
-- [ ] `npm run format` executado
-- [ ] Testado em mobile (DevTools)
-- [ ] Sem `console.log()` esquecidos
-- [ ] Sem código comentado
-- [ ] Mensagem de commit clara
+## Estrutura
 
-## 📚 Documentação Adicional
+```text
+public/cases/<case>/       capturas e vídeo reais dos cases
+src/app/                   páginas, sitemap, robots e imagem social
+src/app/cases/[slug]/      página de cada case
+src/components/layout/     cabeçalho com menu, rodapé, barra de ação no celular
+src/components/home/       palco do hero (CaseStage)
+src/components/cases/      cenas, vídeo e depoimentos
+src/components/contact/    formulário que abre WhatsApp ou e-mail
+src/components/sections/   chamada final e etapas do processo
+src/components/ui/         botão de WhatsApp, cabeçalho de página, moldura de tela, marca
+src/constants/             textos e dados: cases.ts, content.ts, site.ts, contact.ts
+src/lib/motion/            carregamento do GSAP e movimento reduzido
+ai-context/                base de conhecimento para agentes (fora do Git)
+```
 
-Para dicas detalhadas e boas práticas, consulte o arquivo [TIPS.md](TIPS.md).
+## Editando conteúdo
 
-## 📞 Contato
+| O que mudar | Onde |
+|---|---|
+| Cases (textos, telas, tecnologias, endereço) | `src/constants/cases.ts` |
+| Serviços, processo, valores, depoimentos | `src/constants/content.ts` |
+| Nome, título principal, menu | `src/constants/site.ts` |
+| WhatsApp, e-mail, LinkedIn | `src/constants/contact.ts` |
 
-- LinkedIn: [Zansk Tech](https://www.linkedin.com/company/zansk)
+Regras de conteúdo: nada de cliente, depoimento, número ou tela sem fonte. Quando um case for atualizado, capture telas novas, salve em WebP **com nome novo** (imagens têm cache de 1 ano) e ajuste os dados. Ao publicar a nova versão do Villa Paraíso, mude `newVersionOnline` para `true`.
 
-## 📄 Licença
+## Licença
 
-Projeto privado - Todos os direitos reservados © 2024 Zansk Tech
+Projeto privado. Todos os direitos reservados, Zansk Tech.
