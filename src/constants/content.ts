@@ -92,17 +92,9 @@ export const testimonials = [
     name: "Villa Paraíso",
     role: "Chácaras rurais em Alexânia (GO)",
     image: "/reviews/marca-villa-paraiso.webp",
-    imageClass: "bg-cerrado object-contain p-1",
+    imageClass: "object-contain",
     caseSlug: "villa-paraiso",
     text: "A Zansk fez um trabalho incrível e trouxe uma inovação que não imaginávamos: o Villa Paraíso ficou mais limpo, interativo e imersivo, muito além do que esperávamos.",
-  },
-  {
-    name: "Dr. Emmanuel Nascimento",
-    role: "Advogado",
-    image: "/reviews/foto-emmanuel.webp",
-    imageClass: "object-[center_25%]",
-    caseSlug: "emmanuel-nascimento",
-    text: "Conduziram o projeto com objetividade e clareza, atentos a cada reunião e a todos os pedidos até chegar exatamente no que eu precisava.",
   },
   {
     name: "Padre Cássio Dalpiaz",
@@ -111,5 +103,13 @@ export const testimonials = [
     imageClass: "object-center",
     caseSlug: "o-cinzento",
     text: "Trouxeram com sensibilidade a essência institucional e a temática de Senhor dos Anéis, transformando tudo o que eu imaginava em um site fiel e marcante.",
+  },
+  {
+    name: "Dr. Emmanuel Nascimento",
+    role: "Advogado",
+    image: "/reviews/foto-emmanuel.webp",
+    imageClass: "object-[center_25%]",
+    caseSlug: "emmanuel-nascimento",
+    text: "Conduziram o projeto com objetividade e clareza, atentos a cada reunião e a todos os pedidos até chegar exatamente no que eu precisava.",
   },
 ] as const;
