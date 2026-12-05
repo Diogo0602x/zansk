@@ -5,12 +5,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [48, 70, 75],
+    qualities: [75, 85],
   },
   async headers() {
     return [
       {
-        source: "/:path*.(jpg|jpeg|png|webp|avif|gif|svg|ico)",
+        source: "/:path*.(jpg|jpeg|png|webp|avif|gif|svg|ico|mp4)",
         headers: [
           {
             key: "Cache-Control",

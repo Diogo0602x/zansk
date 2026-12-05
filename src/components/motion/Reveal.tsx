@@ -1,105 +1,47 @@
 "use client";
 
-import { createElement, useEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
-import { loadMotionModules } from "@/lib/motion/engine";
-import { durationMsToSeconds, motionTokens, type MotionDistanceKey, type MotionDurationKey } from "@/lib/motion/tokens";
-import { usePrefersReducedMotion } from "@/lib/motion/usePrefersReducedMotion";
+import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type RevealVariant = "heading" | "rise" | "fade" | "image";
-
-interface RevealProps extends HTMLAttributes<HTMLElement> {
-  children: ReactNode;
-  as?: keyof HTMLElementTagNameMap;
-  variant?: RevealVariant;
-  distance?: MotionDistanceKey;
-  duration?: MotionDurationKey;
-  delay?: number;
+interface RevealProps {
+  readonly children: ReactNode;
+  readonly className?: string;
 }
 
-export function Reveal({
-  children,
-  as = "div",
-  variant = "rise",
-  distance = "lg",
-  duration = "medium",
-  delay = 0,
-  className,
-  ...props
-}: RevealProps) {
-  const ref = useRef<HTMLElement | null>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
+/**
+ * Entrada suave para blocos abaixo da dobra. O HTML chega visível: só é
+ * escondido no cliente quando o bloco ainda não apareceu na tela.
+ */
+export function Reveal({ children, className }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion || !ref.current) return;
-    const target = ref.current;
-    const inInitialViewport = target.getBoundingClientRect().top <= window.innerHeight * 0.95;
+    const element = ref.current;
+    if (!element) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
 
-    // Evita animar conteúdo já visível na dobra inicial para proteger FCP/LCP.
-    if (inInitialViewport) return;
-
-    let cleanup = () => {};
-    let cancelled = false;
-
-    void (async () => {
-      try {
-        const { gsap } = await loadMotionModules();
-        if (cancelled || !ref.current) return;
-        const distancePx = motionTokens.distance[distance];
-        const durationInSeconds = durationMsToSeconds(duration);
-
-        const fromByVariant: Record<RevealVariant, gsap.TweenVars> = {
-          heading: { autoAlpha: 0, y: Math.max(12, distancePx), filter: "blur(3px)" },
-          rise: { autoAlpha: 0, y: distancePx },
-          fade: { autoAlpha: 0 },
-          image: { autoAlpha: 0, y: 12, scale: 0.965, filter: "blur(10px)" },
-        };
-
-        const toByVariant: Record<RevealVariant, gsap.TweenVars> = {
-          heading: { autoAlpha: 1, y: 0, filter: "blur(0px)" },
-          rise: { autoAlpha: 1, y: 0 },
-          fade: { autoAlpha: 1 },
-          image: { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)" },
-        };
-
-        const ctx = gsap.context(() => {
-          const toConfig: gsap.TweenVars = {
-            ...toByVariant[variant],
-            duration: durationInSeconds,
-            delay,
-            ease: motionTokens.easing.emphasized,
-          };
-
-          gsap.fromTo(target, fromByVariant[variant], {
-            ...toConfig,
-            scrollTrigger: {
-              trigger: target,
-              start: "top 92%",
-              once: true,
-            },
-          });
-        }, target);
-
-        cleanup = () => ctx.revert();
-      } catch {
-        // Se motion falhar, mantém conteúdo visível sem quebrar layout.
-      }
-    })();
+    element.classList.add("reveal-pending");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Também revela o que já passou, para quem pula direto a uma âncora.
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        element.classList.replace("reveal-pending", "reveal-done");
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    observer.observe(element);
 
     return () => {
-      cancelled = true;
-      cleanup();
+      observer.disconnect();
+      element.classList.remove("reveal-pending", "reveal-done");
     };
-  }, [delay, distance, duration, prefersReducedMotion, variant]);
+  }, []);
 
-  return createElement(
-    as,
-    {
-      ref,
-      "data-animate": "reveal",
-      className: cn(className),
-      ...props,
-    },
-    children
+  return (
+    <div ref={ref} className={cn(className)}>
+      {children}
+    </div>
   );
 }

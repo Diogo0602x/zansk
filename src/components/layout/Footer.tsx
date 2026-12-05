@@ -1,145 +1,87 @@
-import { Box, Container, Stack, Typography, Link, Divider, Image } from "@/components/ui";
-import { FaLinkedinIn, FaWhatsapp, FaEnvelope, FaHome, FaInfoCircle, FaBriefcase, FaUsers, FaFolderOpen, FaSitemap, FaStar, FaPhoneAlt, FaShieldAlt, FaFileContract } from "react-icons/fa";
-import siteContent from "@/constants/siteContent";
-import { contactInfo } from "@/constants/contact";
+import Link from "next/link";
+import { FaEnvelope, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { contactInfo, mailtoLink, whatsappLink } from "@/constants/contact";
+import { cases } from "@/constants/cases";
+import { navigation, site } from "@/constants/site";
+import { BrandMark } from "@/components/ui/BrandMark";
+
+const linkClass = "inline-flex min-h-11 items-center gap-2 text-white/75 hover:text-white";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <Box as="footer" className="bg-gray-50/80 backdrop-blur-sm border-t border-gray-200 mt-auto">
-      <Container>
-        <Stack spacing="xl" className="py-12 lg:py-16">
-          <Box className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-            <Stack spacing="md">
-              <Box className="flex items-center gap-3">
-                <Box className="w-10 h-10">
-                  <Image
-                    src="/logo.png"
-                    alt="Zansk Tech Logo"
-                    width={40}
-                    height={40}
-                    sizes="40px"
-                    className="object-contain w-full h-full"
-                  />
-                </Box>
-                <Typography variant="title" as="p" weight="bold" className="text-gray-900">
-                  {siteContent.siteName}
-                </Typography>
-              </Box>
-              <Typography variant="caption" className="text-gray-600">
-                Transformamos ideias em produtos digitais com impacto real.
-              </Typography>
-            </Stack>
+    <footer className="site-footer mt-auto bg-ink text-white">
+      <div className="shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <p className="flex items-center gap-3 text-xl font-semibold">
+            <BrandMark className="size-9" />
+            {site.name}
+          </p>
+          <p className="mt-4 max-w-xs text-white/70">{site.headline}.</p>
+        </div>
 
-            <Stack spacing="sm">
-              <Typography variant="body" weight="semibold" className="text-gray-900">
-                Páginas
-              </Typography>
-              <Stack spacing="xs">
-                <Link href="/" variant="footer" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                  <FaHome className="w-3.5 h-3.5" />
-                  Home
+        <nav aria-label="Rodapé">
+          <h2 className="mb-2 text-sm font-semibold">Páginas</h2>
+          <ul className="grid grid-cols-2 gap-x-4">
+            {navigation.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
                 </Link>
-                <Link href="/about" variant="footer" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                  <FaInfoCircle className="w-3.5 h-3.5" />
-                  Sobre
-                </Link>
-                <Link href="/services" variant="footer" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                  <FaBriefcase className="w-3.5 h-3.5" />
-                  Serviços
-                </Link>
-                <Link href="/team" variant="footer" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                  <FaUsers className="w-3.5 h-3.5" />
-                  Time
-                </Link>
-              </Stack>
-            </Stack>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-            <Stack spacing="sm">
-              <Typography variant="body" weight="semibold" className="text-gray-900">
-                Recursos
-              </Typography>
-              <Stack spacing="xs">
-                <Link href="/cases" variant="footer" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                  <FaFolderOpen className="w-3.5 h-3.5" />
-                  Cases
+        <div>
+          <h2 className="mb-2 text-sm font-semibold">Cases</h2>
+          <ul>
+            {cases.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/cases/${item.slug}`} className={linkClass}>
+                  {item.name}
                 </Link>
-                <Link href="/processes" variant="footer" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                  <FaSitemap className="w-3.5 h-3.5" />
-                  Processos
-                </Link>
-                <Link href="/reviews" variant="footer" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                  <FaStar className="w-3.5 h-3.5" />
-                  Avaliações
-                </Link>
-                <Link href="/contact" variant="footer" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                  <FaPhoneAlt className="w-3.5 h-3.5" />
-                  Contato
-                </Link>
-              </Stack>
-            </Stack>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-            <Stack spacing="sm">
-              <Typography variant="body" weight="semibold" className="text-gray-900">
-                Contato
-              </Typography>
-              <Stack spacing="xs">
-                <Link
-                  href={`mailto:${contactInfo.email}`}
-                  variant="footer"
-                  external
-                  className="flex items-center gap-2 text-gray-600 hover:text-gray-900"
-                >
-                  <FaEnvelope className="w-4 h-4" />
-                  {contactInfo.email}
-                </Link>
-                <Link
-                  href={contactInfo.linkedin}
-                  variant="footer"
-                  external
-                  className="flex items-center gap-2 text-gray-600 hover:text-gray-900"
-                >
-                  <FaLinkedinIn className="w-4 h-4" />
-                  LinkedIn
-                </Link>
-                <Link
-                  href={contactInfo.getWhatsAppLink()}
-                  variant="footer"
-                  external
-                  className="flex items-center gap-2 text-gray-600 hover:text-gray-900"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                  WhatsApp
-                </Link>
-              </Stack>
-            </Stack>
-          </Box>
-
-          <Divider />
-
-          <Stack
-            direction="row"
-            justify="between"
-            align="center"
-            className="flex-col md:flex-row gap-4"
-          >
-            <Typography variant="caption" className="text-gray-500">
-              © {currentYear} {siteContent.siteName}. Todos os direitos reservados.
-            </Typography>
-            <Stack direction="row" spacing="md">
-              <Link href="/privacy" variant="footer" className="flex items-center gap-1.5 text-gray-600 hover:text-gray-900">
-                <FaShieldAlt className="w-3 h-3" />
-                Privacidade
-              </Link>
-              <Link href="/terms" variant="footer" className="flex items-center gap-1.5 text-gray-600 hover:text-gray-900">
-                <FaFileContract className="w-3 h-3" />
-                Termos
-              </Link>
-            </Stack>
-          </Stack>
-        </Stack>
-      </Container>
-    </Box>
+        <div>
+          <h2 className="mb-2 text-sm font-semibold">Contato</h2>
+          <ul>
+            <li>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                <FaWhatsapp aria-hidden="true" />
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href={mailtoLink("Projeto com a Zansk Tech")} className={linkClass}>
+                <FaEnvelope aria-hidden="true" />
+                {contactInfo.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={contactInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                <FaLinkedinIn aria-hidden="true" />
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p className="shell border-t border-white/10 py-6 text-sm text-white/60">
+        © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
+      </p>
+    </footer>
   );
 }
