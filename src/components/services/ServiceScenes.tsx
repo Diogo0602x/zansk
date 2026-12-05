@@ -82,7 +82,7 @@ function RedesignScene() {
       <div className={styles.world}>
         <div className={cn(styles.compare, styles.piece)} style={order(0)}>
           <Image
-            src="/cases/villa-paraiso/home-desktop-2612.webp"
+            src="/cases/villa-paraiso/home-desktop-2612b.webp"
             alt="Nova versão do site Villa Paraíso"
             fill
             sizes="(min-width: 1024px) 720px, 100vw"
@@ -118,7 +118,7 @@ function RedesignScene() {
 }
 
 const palettes = [
-  { name: "Violeta", color: "#8F73FF", radius: "1.75rem" },
+  { name: "Prata", color: "#B3B3B3", radius: "1.75rem" },
   { name: "Coral", color: "#FF8A6B", radius: "50%" },
   { name: "Verde", color: "#3FD197", radius: "0.4rem" },
 ] as const;

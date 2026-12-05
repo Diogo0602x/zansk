@@ -18,6 +18,14 @@ export interface Screen extends Shot {
   readonly label: string;
 }
 
+/** Uma tela do percurso mostrado na pilha de vidro da home. */
+export interface TourStep extends Shot {
+  readonly label: string;
+  readonly text: string;
+  readonly phone?: boolean;
+  readonly video?: string;
+}
+
 export interface CaseStudy {
   readonly slug: CaseSlug;
   readonly name: string;
@@ -36,10 +44,26 @@ export interface CaseStudy {
   readonly mobile: Shot;
   readonly gallery: readonly (Shot & { readonly caption: string })[];
   readonly before?: Shot;
+  readonly tour: readonly TourStep[];
 }
 
-const desktop = (src: string, alt: string): Shot => ({ src, alt, width: 1424, height: 900 });
-const phone = (src: string, alt: string): Shot => ({ src, alt, width: 390, height: 844 });
+const desktop = (src: string, alt: string): Shot => ({ src, alt, width: 1425, height: 900 });
+const phone = (src: string, alt: string): Shot => ({ src, alt, width: 376, height: 844 });
+
+const screen = (src: string, label: string, text: string, alt: string): TourStep => ({
+  src,
+  label,
+  text,
+  alt,
+  width: 1425,
+  height: 900,
+});
+const handset = (src: string, text: string, alt: string): TourStep => ({
+  ...phone(src, alt),
+  label: "No celular",
+  text,
+  phone: true,
+});
 
 const villa = "/cases/villa-paraiso";
 const emmanuel = "/cases/emmanuel";
@@ -89,15 +113,61 @@ export const cases: readonly CaseStudy[] = [
     },
     home: {
       ...desktop(
-        `${villa}/home-desktop-2612.webp`,
+        `${villa}/home-desktop-2612b.webp`,
         "Tela inicial da Villa Paraíso: paisagem do Cerrado com o título “Seu lugar entre o Cerrado e o horizonte”"
       ),
       label: "Tela inicial",
     },
     mobile: phone(
-      `${villa}/home-celular-2612.webp`,
+      `${villa}/home-celular-2612b.webp`,
       "Tela inicial da Villa Paraíso no celular, com miniaturas de paisagens"
     ),
+    tour: [
+      screen(
+        `${villa}/home-desktop-2612b.webp`,
+        "Abertura",
+        "Paisagem real em tela cheia, com a maquete a um toque.",
+        "Abertura do novo site da Villa Paraíso, com o Cerrado ao entardecer"
+      ),
+      screen(
+        `${villa}/paisagens-2612.webp`,
+        "Paisagens",
+        "Campo, água, vida e horizonte, um passo de cada vez.",
+        "Seção Paisagens, com o pôr do sol refletido na represa"
+      ),
+      screen(
+        `${villa}/localizacao-2612.webp`,
+        "Localização",
+        "O mapa oficial dos nove setores, ampliável.",
+        "Seção de localização com o mapa oficial dos setores"
+      ),
+      screen(
+        `${villa}/sobrevoo-2612.webp`,
+        "Sobrevoo",
+        "Fotos reais de drone antes de pousar na maquete.",
+        "Sobrevoo com foto de drone da fazenda"
+      ),
+      {
+        src: `${villa}/maquete-poster-2612.webp`,
+        video: `${villa}/maquete-giro-2612.mp4`,
+        width: 1280,
+        height: 562,
+        label: "Maquete 3D",
+        text: "As 138 glebas sobre o terreno, para girar e escolher.",
+        alt: "Maquete 3D girando, com os setores coloridos e a BR-060",
+      },
+      screen(
+        `${villa}/setores-2612.webp`,
+        "Setores",
+        "Cada setor com apresentação, mapa e dados.",
+        "Explorador dos nove setores, aberto no Portal do Cerrado"
+      ),
+      handset(
+        `${villa}/home-celular-2612b.webp`,
+        "A abertura pensada para a tela do celular.",
+        "Abertura da Villa Paraíso no celular"
+      ),
+    ],
     gallery: [
       {
         src: `${villa}/maquete-2612.webp`,
@@ -107,7 +177,7 @@ export const cases: readonly CaseStudy[] = [
         caption: "A maquete com os nove setores e o entorno pela BR-060.",
       },
       {
-        ...desktop(`${villa}/home-desktop-2612.webp`, "Abertura do novo site da Villa Paraíso"),
+        ...desktop(`${villa}/home-desktop-2612b.webp`, "Abertura do novo site da Villa Paraíso"),
         caption: "Abertura em tela cheia, com a maquete a um toque.",
       },
     ],
@@ -153,30 +223,67 @@ export const cases: readonly CaseStudy[] = [
     newVersionOnline: true,
     main: {
       ...desktop(
-        `${emmanuel}/home-claro-2612.webp`,
+        `${emmanuel}/home-claro-2612b.webp`,
         "Tela inicial do site de Emmanuel Nascimento no tema claro"
       ),
       label: "Tema claro",
     },
     home: {
       ...desktop(
-        `${emmanuel}/home-escuro-2612.webp`,
+        `${emmanuel}/home-escuro-2612b.webp`,
         "Tela inicial do site de Emmanuel Nascimento no tema escuro"
       ),
       label: "Tema escuro",
     },
-    mobile: phone(`${emmanuel}/home-celular-2612.webp`, "Site de Emmanuel Nascimento no celular"),
+    mobile: phone(`${emmanuel}/home-celular-2612b.webp`, "Site de Emmanuel Nascimento no celular"),
+    tour: [
+      screen(
+        `${emmanuel}/home-claro-2612b.webp`,
+        "Tela inicial",
+        "Nome, OAB e contato logo na abertura.",
+        "Tela inicial do site de Emmanuel Nascimento no tema claro"
+      ),
+      screen(
+        `${emmanuel}/home-escuro-2612b.webp`,
+        "Tema escuro",
+        "O mesmo conteúdo, com leitura confortável no escuro.",
+        "Tela inicial no tema escuro"
+      ),
+      screen(
+        `${emmanuel}/areas-2612.webp`,
+        "Áreas de atuação",
+        "As áreas organizadas, cada uma com sua página.",
+        "Cartões das áreas de atuação no tema escuro"
+      ),
+      screen(
+        `${emmanuel}/direito-medico-2612b.webp`,
+        "Página de área",
+        "Direito Médico com texto próprio e contato direto.",
+        "Página de Direito Médico"
+      ),
+      screen(
+        `${emmanuel}/blog-2612.webp`,
+        "Blog",
+        "Artigos e orientações em um espaço próprio.",
+        "Abertura do blog"
+      ),
+      handset(
+        `${emmanuel}/home-celular-2612b.webp`,
+        "Os mesmos temas e contatos no celular.",
+        "Site de Emmanuel Nascimento no celular, tema escuro"
+      ),
+    ],
     gallery: [
       {
-        ...desktop(`${emmanuel}/home-claro-2612.webp`, "Tela inicial no tema claro"),
+        ...desktop(`${emmanuel}/home-claro-2612b.webp`, "Tela inicial no tema claro"),
         caption: "Tela inicial, tema claro.",
       },
       {
-        ...desktop(`${emmanuel}/home-escuro-2612.webp`, "Tela inicial no tema escuro"),
+        ...desktop(`${emmanuel}/home-escuro-2612b.webp`, "Tela inicial no tema escuro"),
         caption: "Tela inicial, tema escuro.",
       },
       {
-        ...desktop(`${emmanuel}/direito-medico-2612.webp`, "Página de Direito Médico"),
+        ...desktop(`${emmanuel}/direito-medico-2612b.webp`, "Página de Direito Médico"),
         caption: "Página de uma área de atuação.",
       },
     ],
@@ -233,15 +340,52 @@ export const cases: readonly CaseStudy[] = [
     },
     home: {
       ...desktop(
-        `${cinzento}/home-2612.webp`,
+        `${cinzento}/home-2612b.webp`,
         "Tela inicial do site do Pe. Cássio Dalpiaz, com uma biblioteca ao fundo"
       ),
       label: "Tela inicial",
     },
-    mobile: phone(`${cinzento}/home-celular-2612.webp`, "Site O Cinzento no celular"),
+    mobile: phone(`${cinzento}/home-celular-2612b.webp`, "Site O Cinzento no celular"),
+    tour: [
+      screen(
+        `${cinzento}/home-2612b.webp`,
+        "Abertura",
+        "Homilia e evangelho do dia já na entrada.",
+        "Abertura do site do Pe. Cássio Dalpiaz, com uma biblioteca ao fundo"
+      ),
+      screen(
+        `${cinzento}/mesa-2612.webp`,
+        "Mesa de leitura",
+        "Homilia, crônica e evangelho, com letra ajustável e modo foco.",
+        "Mesa de leitura com a palavra do dia"
+      ),
+      screen(
+        `${cinzento}/cursos-3d-2612b.webp`,
+        "Cursos em 3D",
+        "Cursos em galeria 3D, com encontros e materiais.",
+        "Galeria 3D de cursos"
+      ),
+      screen(
+        `${cinzento}/estante-3d-2612.webp`,
+        "Estante 3D",
+        "Cada livro gira para mostrar capa e verso.",
+        "Estante 3D com o livro Deus no Comando"
+      ),
+      screen(
+        `${cinzento}/peregrino-2612.webp`,
+        "O autor",
+        "Biografia, ensino e publicações do Pe. Cássio.",
+        "Seção sobre o Pe. Cássio, com retrato"
+      ),
+      handset(
+        `${cinzento}/home-celular-2612b.webp`,
+        "A leitura do dia também no celular.",
+        "Site O Cinzento no celular"
+      ),
+    ],
     gallery: [
       {
-        ...desktop(`${cinzento}/home-2612.webp`, "Tela inicial do site O Cinzento"),
+        ...desktop(`${cinzento}/home-2612b.webp`, "Tela inicial do site O Cinzento"),
         caption: "Abertura, com a homilia e o evangelho do dia à mão.",
       },
       {
@@ -249,7 +393,7 @@ export const cases: readonly CaseStudy[] = [
         caption: "Estante em 3D: capa e verso de cada obra.",
       },
       {
-        ...desktop(`${cinzento}/cursos-3d-2612.webp`, "Galeria 3D de cursos"),
+        ...desktop(`${cinzento}/cursos-3d-2612b.webp`, "Galeria 3D de cursos"),
         caption: "Cursos em 3D, com encontros e materiais.",
       },
     ],
