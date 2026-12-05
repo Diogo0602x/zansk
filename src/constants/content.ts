@@ -3,35 +3,37 @@
 
 export const services = [
   {
-    title: "UX/UI Design",
+    title: "Desenvolvimento de sites",
     description:
-      "Interfaces que equilibram estética e funcionalidade, criando experiências intuitivas.",
-    highlights: ["Pesquisa de usuário", "Wireframes", "Protótipos interativos"],
+      "Do conteúdo à publicação: um site feito para o seu público e para gerar conversa.",
+    highlights: ["UX/UI Design", "Next.js", "SEO"],
   },
   {
-    title: "Desenvolvimento Web",
-    description: "Aplicações web modernas, rápidas e escaláveis.",
-    highlights: ["React/Next.js", "Performance", "SEO"],
+    title: "Refazer um site",
+    description:
+      "Redesign de um site que já existe, com nova apresentação e informações mais claras.",
+    highlights: ["Revisão de conteúdo", "Novo visual", "Celular e computador"],
   },
   {
-    title: "Aplicativos Mobile",
-    description: "Apps nativos ou híbridos com experiência fluida em iOS e Android.",
-    highlights: ["React Native", "Design nativo", "Offline-first"],
+    title: "Rebranding",
+    description: "Uma nova fase para a marca, com a identidade aplicada à presença digital.",
+    highlights: ["Identidade visual", "Paleta e tipografia", "Aplicação no site"],
   },
   {
-    title: "Backend & Arquitetura",
-    description: "APIs robustas e arquitetura escalável para suportar o seu crescimento.",
-    highlights: ["Microsserviços", "Cloud", "Segurança"],
+    title: "Sistemas e aplicativos",
+    description: "Sistemas web, painéis e aplicativos sob medida para o seu processo.",
+    highlights: ["Painéis administrativos", "APIs e backend", "Apps móveis"],
   },
   {
-    title: "Testes e Qualidade",
-    description: "Garantia de qualidade com automação e testes contínuos.",
-    highlights: ["Testes E2E", "CI/CD", "Code review"],
+    title: "Desenvolvedor terceirizado",
+    description: "Um desenvolvedor para reforçar o seu time ou conduzir um projeto específico.",
+    highlights: ["Reforço de time", "Por projeto", "Code review"],
   },
   {
-    title: "Consultoria em Tecnologia",
-    description: "Orientação estratégica para decisões técnicas e roadmap de produto.",
-    highlights: ["Arquitetura", "Stack", "Escalabilidade"],
+    title: "Consultoria de TI",
+    description:
+      "Orientação para decidir arquitetura, tecnologia e próximos passos, com atenção à qualidade.",
+    highlights: ["Arquitetura", "Testes e qualidade", "Segurança"],
   },
 ] as const;
 
