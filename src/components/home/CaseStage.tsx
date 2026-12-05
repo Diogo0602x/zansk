@@ -21,10 +21,12 @@ export function CaseStage({ items }: CaseStageProps) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   const active = items[index];
+  // Só a maquete tem camadas sobrepostas; as capturas aparecem inteiras, lado a lado.
+  const layered = Boolean(active.main.video);
 
   // Profundidade na rolagem: a tela da frente sobe mais rápido que a de trás.
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || !layered) return;
     const scene = sceneRef.current;
     if (!scene) return;
     let revert = () => {};
@@ -48,7 +50,7 @@ export function CaseStage({ items }: CaseStageProps) {
       cancelled = true;
       revert();
     };
-  }, [reducedMotion, index]);
+  }, [reducedMotion, layered, index]);
 
   const onKeyDown = (event: KeyboardEvent) => {
     const last = items.length - 1;
@@ -72,7 +74,7 @@ export function CaseStage({ items }: CaseStageProps) {
         id="palco-painel"
         role="tabpanel"
         aria-labelledby={`palco-${active.slug}`}
-        className="stage-panel"
+        className={cn("stage-panel", !layered && "stage-flat")}
       >
         <div className="stage-scene">
           {active.main.video ? (
@@ -92,9 +94,8 @@ export function CaseStage({ items }: CaseStageProps) {
                   alt={active.main.alt}
                   fill
                   quality={85}
-                  sizes="(min-width: 1100px) 960px, 100vw"
+                  sizes="(min-width: 1100px) 720px, 100vw"
                   className="object-cover object-top"
-                  style={{ objectPosition: active.main.focus }}
                 />
               </div>
             </figure>

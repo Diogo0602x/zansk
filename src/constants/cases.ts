@@ -16,8 +16,6 @@ export interface Screen extends Shot {
   /** Vídeo curto, sem som, gravado da própria interface. `src` vira o quadro parado. */
   readonly video?: string;
   readonly label: string;
-  /** Enquadramento no palco, quando o topo da captura não mostra o principal. */
-  readonly focus?: string;
 }
 
 export interface CaseStudy {
@@ -232,7 +230,6 @@ export const cases: readonly CaseStudy[] = [
         "Estante 3D do site O Cinzento com a capa do livro Deus no Comando"
       ),
       label: "Estante 3D",
-      focus: "50% 85%",
     },
     home: {
       ...desktop(
