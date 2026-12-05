@@ -26,6 +26,8 @@ export interface TourStep extends Shot {
   readonly text: string;
   readonly phone?: boolean;
   readonly video?: string;
+  /** Mesmo vídeo em arquivo menor, para telas estreitas. */
+  readonly small?: string;
 }
 
 export interface CaseStudy {
@@ -33,6 +35,8 @@ export interface CaseStudy {
   readonly name: string;
   readonly client: string;
   readonly kind: string;
+  /** Logo do cliente, com fundo transparente. */
+  readonly logo: string;
   readonly tone: CaseTone;
   readonly summary: string;
   readonly spotlight: { readonly title: string; readonly text: string };
@@ -77,6 +81,7 @@ export const cases: readonly CaseStudy[] = [
     name: "Villa Paraíso",
     client: "Chácaras rurais em Alexânia (GO)",
     kind: "Site imersivo com maquete 3D",
+    logo: `${villa}/logo-2612.webp`,
     tone: "cerrado",
     summary:
       "Um site para conhecer o lugar antes da visita: paisagens reais em tela cheia e uma maquete 3D das 138 glebas sobre o relevo do terreno.",
@@ -119,43 +124,20 @@ export const cases: readonly CaseStudy[] = [
     },
     home: {
       ...desktop(
-        `${villa}/home-desktop-2612b.webp`,
+        `${villa}/home-desktop-2612c.webp`,
         "Tela inicial da Villa Paraíso: paisagem do Cerrado com o título “Seu lugar entre o Cerrado e o horizonte”"
       ),
       label: "Tela inicial",
     },
     mobile: phone(
-      `${villa}/home-celular-2612b.webp`,
+      `${villa}/home-celular-2612c.webp`,
       "Tela inicial da Villa Paraíso no celular, com miniaturas de paisagens"
     ),
     tour: [
-      screen(
-        `${villa}/home-desktop-2612b.webp`,
-        "Abertura",
-        "Paisagem real em tela cheia, com a maquete a um toque.",
-        "Abertura do novo site da Villa Paraíso, com o Cerrado ao entardecer"
-      ),
-      screen(
-        `${villa}/paisagens-2612.webp`,
-        "Paisagens",
-        "Campo, água, vida e horizonte, um passo de cada vez.",
-        "Seção Paisagens, com o pôr do sol refletido na represa"
-      ),
-      screen(
-        `${villa}/localizacao-2612.webp`,
-        "Localização",
-        "O mapa oficial dos nove setores, ampliável.",
-        "Seção de localização com o mapa oficial dos setores"
-      ),
-      screen(
-        `${villa}/sobrevoo-2612.webp`,
-        "Sobrevoo",
-        "Fotos reais de drone antes de pousar na maquete.",
-        "Sobrevoo com foto de drone da fazenda"
-      ),
       {
         src: `${villa}/maquete-poster-2612hd.webp`,
         video: `${villa}/maquete-giro-2612hd.mp4`,
+        small: `${villa}/maquete-giro-960-2612.mp4`,
         width: 1920,
         height: 844,
         label: "Maquete 3D",
@@ -163,13 +145,13 @@ export const cases: readonly CaseStudy[] = [
         alt: "Maquete 3D girando, com os setores coloridos e a BR-060",
       },
       screen(
-        `${villa}/setores-2612.webp`,
-        "Setores",
-        "Cada setor com apresentação, mapa e dados.",
-        "Explorador dos nove setores, aberto no Portal do Cerrado"
+        `${villa}/home-desktop-2612c.webp`,
+        "Abertura",
+        "Paisagem real em tela cheia, com a maquete a um toque.",
+        "Abertura do novo site da Villa Paraíso, com o Cerrado ao entardecer"
       ),
       handset(
-        `${villa}/home-celular-2612b.webp`,
+        `${villa}/home-celular-2612c.webp`,
         "A abertura pensada para a tela do celular.",
         "Abertura da Villa Paraíso no celular"
       ),
@@ -183,7 +165,7 @@ export const cases: readonly CaseStudy[] = [
         caption: "A maquete com os nove setores e o entorno pela BR-060.",
       },
       {
-        ...desktop(`${villa}/home-desktop-2612b.webp`, "Abertura do novo site da Villa Paraíso"),
+        ...desktop(`${villa}/home-desktop-2612c.webp`, "Abertura do novo site da Villa Paraíso"),
         caption: "Abertura em tela cheia, com a maquete a um toque.",
       },
     ],
@@ -195,110 +177,11 @@ export const cases: readonly CaseStudy[] = [
     },
   },
   {
-    slug: "emmanuel-nascimento",
-    name: "Emmanuel Nascimento",
-    client: "Advocacia · OAB/DF 61.336",
-    kind: "Site institucional para advocacia",
-    tone: "toga",
-    summary:
-      "Presença digital sóbria para o Dr. Emmanuel Nascimento: leitura confortável, áreas de atuação organizadas e temas claro e escuro.",
-    spotlight: {
-      title: "Sobriedade em dois temas",
-      text: "O mesmo cuidado de leitura no claro e no escuro, do computador ao celular.",
-    },
-    features: [
-      {
-        title: "Temas claro e escuro",
-        text: "Um visual executivo que se mantém legível nos dois.",
-      },
-      {
-        title: "Uma página por área",
-        text: "Cada área de atuação com texto próprio e contato direto.",
-      },
-      {
-        title: "Blog com sumário",
-        text: "Artigos em formato de revista, com índice dentro do texto.",
-      },
-      {
-        title: "Movimento discreto",
-        text: "Revelação e profundidade leves, respeitando quem pede menos movimento.",
-      },
-    ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion"],
-    url: "https://www.emmanuelnascimentoadv.com.br/",
-    newVersionOnline: true,
-    main: {
-      ...desktop(
-        `${emmanuel}/home-claro-2612b.webp`,
-        "Tela inicial do site de Emmanuel Nascimento no tema claro"
-      ),
-      label: "Tema claro",
-    },
-    home: {
-      ...desktop(
-        `${emmanuel}/home-escuro-2612b.webp`,
-        "Tela inicial do site de Emmanuel Nascimento no tema escuro"
-      ),
-      label: "Tema escuro",
-    },
-    mobile: phone(`${emmanuel}/home-celular-2612b.webp`, "Site de Emmanuel Nascimento no celular"),
-    tour: [
-      screen(
-        `${emmanuel}/home-claro-2612b.webp`,
-        "Tela inicial",
-        "Nome, OAB e contato logo na abertura.",
-        "Tela inicial do site de Emmanuel Nascimento no tema claro"
-      ),
-      screen(
-        `${emmanuel}/home-escuro-2612b.webp`,
-        "Tema escuro",
-        "O mesmo conteúdo, com leitura confortável no escuro.",
-        "Tela inicial no tema escuro"
-      ),
-      screen(
-        `${emmanuel}/areas-2612.webp`,
-        "Áreas de atuação",
-        "As áreas organizadas, cada uma com sua página.",
-        "Cartões das áreas de atuação no tema escuro"
-      ),
-      screen(
-        `${emmanuel}/direito-medico-2612b.webp`,
-        "Página de área",
-        "Direito Médico com texto próprio e contato direto.",
-        "Página de Direito Médico"
-      ),
-      screen(
-        `${emmanuel}/blog-2612.webp`,
-        "Blog",
-        "Artigos e orientações em um espaço próprio.",
-        "Abertura do blog"
-      ),
-      handset(
-        `${emmanuel}/home-celular-2612b.webp`,
-        "Os mesmos temas e contatos no celular.",
-        "Site de Emmanuel Nascimento no celular, tema escuro"
-      ),
-    ],
-    gallery: [
-      {
-        ...desktop(`${emmanuel}/home-claro-2612b.webp`, "Tela inicial no tema claro"),
-        caption: "Tela inicial, tema claro.",
-      },
-      {
-        ...desktop(`${emmanuel}/home-escuro-2612b.webp`, "Tela inicial no tema escuro"),
-        caption: "Tela inicial, tema escuro.",
-      },
-      {
-        ...desktop(`${emmanuel}/direito-medico-2612b.webp`, "Página de Direito Médico"),
-        caption: "Página de uma área de atuação.",
-      },
-    ],
-  },
-  {
     slug: "o-cinzento",
     name: "O Cinzento",
     client: "Pe. Cássio Dalpiaz",
     kind: "Site acadêmico e pastoral",
+    logo: `${cinzento}/logo-2612.webp`,
     tone: "pergaminho",
     summary:
       "Fé, literatura e imaginação em um só lugar: leituras do dia, cursos com materiais e uma estante em 3D, tudo publicado pelo próprio autor.",
@@ -360,28 +243,10 @@ export const cases: readonly CaseStudy[] = [
         "Abertura do site do Pe. Cássio Dalpiaz, com uma biblioteca ao fundo"
       ),
       screen(
-        `${cinzento}/mesa-2612.webp`,
-        "Mesa de leitura",
-        "Homilia, crônica e evangelho, com letra ajustável e modo foco.",
-        "Mesa de leitura com a palavra do dia"
-      ),
-      screen(
-        `${cinzento}/cursos-3d-2612b.webp`,
-        "Cursos em 3D",
-        "Cursos em galeria 3D, com encontros e materiais.",
-        "Galeria 3D de cursos"
-      ),
-      screen(
         `${cinzento}/estante-3d-2612.webp`,
-        "Estante 3D",
+        "Livros em 360°",
         "Cada livro gira para mostrar capa e verso.",
         "Estante 3D com o livro Deus no Comando"
-      ),
-      screen(
-        `${cinzento}/peregrino-2612.webp`,
-        "O autor",
-        "Biografia, ensino e publicações do Pe. Cássio.",
-        "Seção sobre o Pe. Cássio, com retrato"
       ),
       handset(
         `${cinzento}/home-celular-2612b.webp`,
@@ -401,6 +266,89 @@ export const cases: readonly CaseStudy[] = [
       {
         ...desktop(`${cinzento}/cursos-3d-2612b.webp`, "Galeria 3D de cursos"),
         caption: "Cursos em 3D, com encontros e materiais.",
+      },
+    ],
+  },
+  {
+    slug: "emmanuel-nascimento",
+    name: "Emmanuel Nascimento",
+    client: "Advocacia · OAB/DF 61.336",
+    kind: "Site institucional para advocacia",
+    logo: `${emmanuel}/logo-2612.webp`,
+    tone: "toga",
+    summary:
+      "Presença digital sóbria para o Dr. Emmanuel Nascimento: leitura confortável, áreas de atuação organizadas e temas claro e escuro.",
+    spotlight: {
+      title: "Sobriedade em dois temas",
+      text: "O mesmo cuidado de leitura no claro e no escuro, do computador ao celular.",
+    },
+    features: [
+      {
+        title: "Temas claro e escuro",
+        text: "Um visual executivo que se mantém legível nos dois.",
+      },
+      {
+        title: "Uma página por área",
+        text: "Cada área de atuação com texto próprio e contato direto.",
+      },
+      {
+        title: "Blog com sumário",
+        text: "Artigos em formato de revista, com índice dentro do texto.",
+      },
+      {
+        title: "Movimento discreto",
+        text: "Revelação e profundidade leves, respeitando quem pede menos movimento.",
+      },
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion"],
+    url: "https://www.emmanuelnascimentoadv.com.br/",
+    newVersionOnline: true,
+    main: {
+      ...desktop(
+        `${emmanuel}/home-claro-2612b.webp`,
+        "Tela inicial do site de Emmanuel Nascimento no tema claro"
+      ),
+      label: "Tema claro",
+    },
+    home: {
+      ...desktop(
+        `${emmanuel}/home-escuro-2612b.webp`,
+        "Tela inicial do site de Emmanuel Nascimento no tema escuro"
+      ),
+      label: "Tema escuro",
+    },
+    mobile: phone(`${emmanuel}/home-celular-2612b.webp`, "Site de Emmanuel Nascimento no celular"),
+    tour: [
+      screen(
+        `${emmanuel}/home-claro-2612b.webp`,
+        "Tela inicial",
+        "Nome, OAB e contato logo na abertura.",
+        "Tela inicial do site de Emmanuel Nascimento no tema claro"
+      ),
+      screen(
+        `${emmanuel}/areas-2612.webp`,
+        "Áreas de atuação",
+        "As áreas organizadas, cada uma com sua página.",
+        "Cartões das áreas de atuação no tema escuro"
+      ),
+      handset(
+        `${emmanuel}/home-celular-2612b.webp`,
+        "Os mesmos temas e contatos no celular.",
+        "Site de Emmanuel Nascimento no celular, tema escuro"
+      ),
+    ],
+    gallery: [
+      {
+        ...desktop(`${emmanuel}/home-claro-2612b.webp`, "Tela inicial no tema claro"),
+        caption: "Tela inicial, tema claro.",
+      },
+      {
+        ...desktop(`${emmanuel}/home-escuro-2612b.webp`, "Tela inicial no tema escuro"),
+        caption: "Tela inicial, tema escuro.",
+      },
+      {
+        ...desktop(`${emmanuel}/direito-medico-2612b.webp`, "Página de Direito Médico"),
+        caption: "Página de uma área de atuação.",
       },
     ],
   },

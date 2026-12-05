@@ -6,7 +6,7 @@ import { cases } from "@/constants/cases";
 
 export const metadata: Metadata = {
   title: "Cases",
-  description: "Villa Paraíso, Emmanuel Nascimento e O Cinzento: projetos reais da Zansk Tech.",
+  description: "Villa Paraíso, O Cinzento e Emmanuel Nascimento: projetos reais da Zansk Tech.",
   alternates: { canonical: "/cases" },
 };
 

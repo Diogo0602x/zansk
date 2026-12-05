@@ -24,6 +24,8 @@ import { usePrefersReducedMotion } from "@/lib/motion/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 import styles from "./stack.module.css";
 
+const NARROW = "(max-width: 639px)";
+
 /** Telas muito baixas não comportam a cena presa: ficam com a lista. */
 const FITS_QUERY = "(min-height: 600px)";
 
@@ -138,6 +140,7 @@ export function ProjectStack({ items, heading, fallback }: ProjectStackProps) {
   const metrics = useRef({ step: 1, hold: 0, top: 0 });
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
 
   const placements: readonly Placement[] = steps.map((entry) => ({
     project: entry.project,
@@ -193,13 +196,23 @@ export function ProjectStack({ items, heading, fallback }: ProjectStackProps) {
     };
   }, [enhanced, total]);
 
-  // A maquete só toca quando é a tela da frente.
+  useEffect(() => {
+    const sticky = stickyRef.current;
+    if (!enhanced || !sticky) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.35,
+    });
+    observer.observe(sticky);
+    return () => observer.disconnect();
+  }, [enhanced]);
+
+  // A maquete só baixa e toca quando é a tela da frente e a pilha está visível.
   useEffect(() => {
     videos.current.forEach((video, i) => {
-      if (i === index && !paused) void video.play().catch(() => {});
+      if (i === index && inView && !paused) void video.play().catch(() => {});
       else video.pause();
     });
-  }, [index, paused, enhanced]);
+  }, [index, inView, paused, enhanced]);
 
   const goTo = useCallback(
     (target: number) => {
@@ -247,7 +260,11 @@ export function ProjectStack({ items, heading, fallback }: ProjectStackProps) {
                     layers.current[i] = element;
                   }}
                   aria-hidden={i !== index}
-                  className={cn(styles.layer, step.phone && styles.phone)}
+                  className={cn(
+                    styles.layer,
+                    step.phone && styles.phone,
+                    step.video && styles.model
+                  )}
                 >
                   {step.video ? (
                     <video
@@ -263,6 +280,9 @@ export function ProjectStack({ items, heading, fallback }: ProjectStackProps) {
                       preload="none"
                       aria-label={step.alt}
                     >
+                      {step.small ? (
+                        <source media={NARROW} src={step.small} type="video/mp4" />
+                      ) : null}
                       <source src={step.video} type="video/mp4" />
                     </video>
                   ) : near ? (
@@ -347,9 +367,17 @@ export function ProjectStack({ items, heading, fallback }: ProjectStackProps) {
                 key={project.slug}
                 type="button"
                 aria-current={active.project === position ? "step" : undefined}
+                aria-label={project.name}
+                title={project.name}
                 onClick={() => goTo(starts[position])}
               >
-                {project.name}
+                <Image
+                  src={project.logo}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className={styles.logo}
+                />
               </button>
             ))}
           </div>

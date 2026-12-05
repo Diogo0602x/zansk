@@ -82,7 +82,7 @@ function RedesignScene() {
       <div className={styles.world}>
         <div className={cn(styles.compare, styles.piece)} style={order(0)}>
           <Image
-            src="/cases/villa-paraiso/home-desktop-2612b.webp"
+            src="/cases/villa-paraiso/home-desktop-2612c.webp"
             alt="Nova versão do site Villa Paraíso"
             fill
             sizes="(min-width: 1024px) 720px, 100vw"
