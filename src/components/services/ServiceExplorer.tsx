@@ -114,12 +114,12 @@ export function ServiceExplorer() {
         </div>
         <div className={styles.info}>
           <h3 className="text-2xl font-semibold tracking-tight">{active.title}</h3>
-          <p className="mt-2 max-w-xl leading-relaxed text-white/80">{active.description}</p>
+          <p className="mt-2 max-w-xl leading-relaxed text-ink-soft">{active.description}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {active.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="rounded-full border border-white/25 px-3 py-1.5 text-sm text-white/90"
+                className="rounded-full bg-violet-mist px-3 py-1.5 text-sm font-medium text-violet-deep"
               >
                 {highlight}
               </li>
@@ -127,7 +127,7 @@ export function ServiceExplorer() {
           </ul>
           <WhatsAppLink
             message={`Olá! Vim pelo site da Zansk Tech e quero conversar sobre: ${active.title}.`}
-            className="btn mt-5 w-full border-white bg-white text-ink sm:w-auto"
+            className="btn btn-primary mt-5 w-full sm:w-auto"
           >
             Conversar sobre isso
           </WhatsAppLink>
