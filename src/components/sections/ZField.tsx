@@ -7,7 +7,9 @@ import { usePrefersReducedMotion } from "@/lib/motion/usePrefersReducedMotion";
 
 type Point = readonly [number, number];
 
-const DEPTH = 70;
+const DEPTH = 62;
+/** Cor do "Z" em `public/logo.png`. */
+const SILVER = "#b3b3b3";
 
 /** Vértices do contorno do "Z", centrados na origem. */
 const outline: readonly Point[] = (() => {
@@ -18,9 +20,17 @@ const outline: readonly Point[] = (() => {
   );
 })();
 
+/** Sentido do contorno, para a normal das laterais apontar para fora. */
+const winding = Math.sign(
+  outline.reduce((area, [x, y], i) => {
+    const [nx, ny] = outline[(i + 1) % outline.length];
+    return area + x * ny - nx * y;
+  }, 0)
+);
+
 /**
- * Fundo em 3D do bloco de chamada: o "Z" do logo extrudado, girando sobre um chão em
- * perspectiva. Canvas 2D, sem biblioteca; para fora da tela e com movimento reduzido.
+ * Fundo em 3D do bloco de chamada: o "Z" prata do logo extrudado, com os anéis da marca.
+ * Canvas 2D, sem biblioteca; para fora da tela e com movimento reduzido.
  */
 export function ZField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -35,15 +45,8 @@ export function ZField() {
     const host = canvas?.parentElement;
     if (!canvas || !context || !host) return;
 
-    // Pontos que preenchem a face do "Z".
-    const shape = new Path2D(Z_PATH);
-    const inside: Point[] = [];
-    for (let x = 262; x < 830; x += 21) {
-      for (let y = 222; y < 862; y += 21) {
-        if (context.isPointInPath(shape, x, y)) inside.push([x - 541, y - 540]);
-      }
-    }
-
+    // Mesmo corte do `lg` do Tailwind, que define a posição do texto.
+    const desktop = window.matchMedia("(min-width: 1024px)");
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -53,103 +56,95 @@ export function ZField() {
 
     const draw = () => {
       const t = clock.current;
-      const wide = width >= 900;
+      const wide = desktop.matches;
       context.clearRect(0, 0, width, height);
 
-      // Chão em perspectiva que avança na direção de quem olha.
-      const horizon = height * 0.56;
+      // No celular o "Z" ocupa o topo do bloco, acima do texto.
+      const scale = wide ? Math.min(height * 0.76, width * 0.31) / 640 : 176 / 640;
+      const cx = wide ? width * 0.78 : width / 2;
+      const middle = wide ? height / 2 : 128;
+      const cy = middle + Math.sin(t * 0.9) * 7;
+
+      // Anéis concêntricos da arte da marca, abrindo devagar.
       context.lineWidth = 1;
-      for (let i = 0; i < 12; i++) {
-        const near = (i + ((t * 0.35) % 1)) / 12;
-        const y = horizon + (height - horizon) * near * near;
-        context.strokeStyle = `rgba(157,134,255,${near * 0.35})`;
+      for (let i = 0; i < 6; i++) {
+        const step = (i + ((t * 0.12) % 1)) / 6;
+        context.strokeStyle = `rgba(20,21,26,${0.11 * (1 - step)})`;
         context.beginPath();
-        context.moveTo(0, y);
-        context.lineTo(width, y);
-        context.stroke();
-      }
-      context.strokeStyle = "rgba(157,134,255,0.14)";
-      for (let i = -8; i <= 8; i++) {
-        context.beginPath();
-        context.moveTo(width / 2 + i * width * 0.02, horizon);
-        context.lineTo(width / 2 + i * width * 0.16, height);
+        context.arc(cx, middle, scale * (260 + step * 520), 0, Math.PI * 2);
         context.stroke();
       }
 
-      // Poeira de luz.
-      for (let i = 0; i < 60; i++) {
-        const x = ((i * 137.5 + t * (6 + (i % 5) * 3)) % (width + 40)) - 20;
-        const y = (i * 83.3 + Math.sin(t * 0.6 + i) * 10) % height;
-        context.fillStyle = `rgba(233,228,255,${0.15 + (i % 4) * 0.1})`;
-        context.fillRect(x, y, i % 7 === 0 ? 2.5 : 1.5, i % 7 === 0 ? 2.5 : 1.5);
-      }
+      // Sombra no chão, que acompanha a flutuação.
+      context.save();
+      context.translate(cx, middle + scale * 370);
+      context.scale(1, 0.14);
+      const radius = scale * (270 - Math.sin(t * 0.9) * 18);
+      const shadow = context.createRadialGradient(0, 0, 0, 0, 0, radius);
+      shadow.addColorStop(0, "rgba(20,21,26,0.22)");
+      shadow.addColorStop(1, "rgba(20,21,26,0)");
+      context.fillStyle = shadow;
+      context.fillRect(-radius, -radius, radius * 2, radius * 2);
+      context.restore();
 
-      const scale = wide
-        ? Math.min(height * 0.82, width * 0.34) / 640
-        : Math.min(width * 0.86, height * 0.9) / 640;
-      const cx = wide ? width * 0.77 : width / 2;
-      const cy = height / 2 + Math.sin(t * 0.9) * 7;
-      const yaw = Math.sin(t * 0.45) * 0.75 + pointer.x * 0.6;
+      const yaw = Math.sin(t * 0.45) * 0.55 + pointer.x * 0.6;
       const pitch = -0.12 + pointer.y * 0.35;
       const [sy, cyaw, sp, cp] = [Math.sin(yaw), Math.cos(yaw), Math.sin(pitch), Math.cos(pitch)];
 
-      const project = ([x, y]: Point, z: number): Point => {
+      const rotate = (x: number, y: number, z: number) => {
         const x1 = x * cyaw + z * sy;
         const z1 = z * cyaw - x * sy;
-        const y2 = y * cp - z1 * sp;
-        const z2 = y * sp + z1 * cp;
-        const k = 1400 / (1400 + z2);
-        return [cx + x1 * k * scale, cy + y2 * k * scale];
+        return [x1, y * cp - z1 * sp, y * sp + z1 * cp] as const;
       };
-      const trace = (z: number) => {
+      const project = ([x, y]: Point, z: number): Point => {
+        const [x1, y1, z1] = rotate(x, y, z);
+        const k = 1400 / (1400 + z1);
+        return [cx + x1 * k * scale, cy + y1 * k * scale];
+      };
+      const trace = (points: readonly Point[]) => {
         context.beginPath();
-        outline.forEach((vertex, i) => {
-          const [x, y] = project(vertex, z);
+        points.forEach(([x, y], i) => {
           if (i === 0) context.moveTo(x, y);
           else context.lineTo(x, y);
         });
         context.closePath();
       };
 
-      context.save();
-      context.globalAlpha = wide ? 1 : 0.4;
+      // Laterais em tons de prata, da mais distante para a mais próxima.
+      const sides = outline.map((from, i) => {
+        const to = outline[(i + 1) % outline.length];
+        const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+        const [nx, ny, nz] = rotate(
+          ((to[1] - from[1]) / length) * winding,
+          ((from[0] - to[0]) / length) * winding,
+          0
+        );
+        // Luz vindo de cima, pela esquerda e pela frente.
+        const light = Math.max(0, nx * -0.55 + ny * -0.7 + nz * -0.45);
+        return {
+          from,
+          to,
+          depth: rotate((from[0] + to[0]) / 2, (from[1] + to[1]) / 2, 0)[2],
+          tone: Math.round(96 + light * 118),
+        };
+      });
+      sides.sort((a, b) => b.depth - a.depth);
+
       context.lineJoin = "round";
-
-      trace(DEPTH);
-      context.strokeStyle = "rgba(157,134,255,0.45)";
-      context.lineWidth = 1.2;
-      context.stroke();
-
-      context.beginPath();
-      for (const vertex of outline) {
-        context.moveTo(...project(vertex, -DEPTH));
-        context.lineTo(...project(vertex, DEPTH));
-      }
-      context.stroke();
-
-      for (const [layer, alpha] of [
-        [36, 0.25],
-        [0, 0.4],
-      ]) {
-        context.fillStyle = `rgba(201,190,255,${alpha})`;
-        for (const point of inside) {
-          const [x, y] = project(point, layer);
-          context.fillRect(x - 1, y - 1, 2, 2);
-        }
+      context.lineWidth = 1;
+      for (const { from, to, tone } of sides) {
+        trace([project(from, -DEPTH), project(to, -DEPTH), project(to, DEPTH), project(from, DEPTH)]);
+        context.fillStyle = context.strokeStyle = `rgb(${tone},${tone},${tone})`;
+        context.fill();
+        context.stroke();
       }
 
-      trace(-DEPTH);
-      const fill = context.createLinearGradient(cx - 200, cy - 200, cx + 200, cy + 200);
-      fill.addColorStop(0, "rgba(143,115,255,0.55)");
-      fill.addColorStop(1, "rgba(255,138,107,0.22)");
-      context.fillStyle = fill;
+      trace(outline.map((vertex) => project(vertex, -DEPTH)));
+      context.fillStyle = SILVER;
       context.fill();
-      context.shadowColor = "rgba(157,134,255,0.9)";
-      context.shadowBlur = 18;
-      context.strokeStyle = "rgba(233,228,255,0.95)";
-      context.lineWidth = 1.6;
+      context.strokeStyle = "rgba(255,255,255,0.85)";
+      context.lineWidth = 1.4;
       context.stroke();
-      context.restore();
     };
 
     const loop = (now: number) => {
@@ -206,7 +201,7 @@ export function ZField() {
         <button
           type="button"
           onClick={() => setPaused(!paused)}
-          className="absolute bottom-3 right-3 z-10 flex size-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20"
+          className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full border border-white bg-white/70 text-ink backdrop-blur-md hover:bg-white"
         >
           {paused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
           <span className="sr-only">{paused ? "Retomar" : "Pausar"} o fundo animado</span>
