@@ -50,7 +50,8 @@ src/components/layout/     cabeçalho com menu, rodapé, barra de ação no celu
 src/components/home/       palco do hero (CaseStage)
 src/components/cases/      cenas, vídeo e depoimentos
 src/components/contact/    formulário que abre WhatsApp ou e-mail
-src/components/sections/   chamada final e etapas do processo
+src/components/sections/   chamada final (fundo 3D) e jornada do processo
+src/components/services/   explorador interativo de serviços
 src/components/ui/         botão de WhatsApp, cabeçalho de página, moldura de tela, marca
 src/constants/             textos e dados: cases.ts, content.ts, site.ts, contact.ts
 src/lib/motion/            carregamento do GSAP e movimento reduzido
