@@ -48,8 +48,9 @@ src/app/                   páginas, sitemap, robots e imagem social
 src/app/cases/[slug]/      página de cada case
 src/components/layout/     cabeçalho com menu, rodapé, barra de ação no celular
 src/components/home/       palco do hero (CaseStage)
-src/components/cases/      cenas, vídeo e depoimentos
+src/components/cases/      pilha de vidro dos projetos, cenas (lista), vídeo e depoimentos
 src/components/contact/    formulário que abre WhatsApp ou e-mail
+src/components/motion/     entradas na rolagem e brilho do vidro
 src/components/sections/   chamada final (fundo 3D) e jornada do processo
 src/components/services/   explorador interativo de serviços
 src/components/ui/         botão de WhatsApp, cabeçalho de página, moldura de tela, marca
