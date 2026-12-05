@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FaArrowRight, FaWhatsapp } from "react-icons/fa6";
+import { FaArrowRight, FaLayerGroup, FaWhatsapp } from "react-icons/fa6";
 import { DEFAULT_MESSAGE, whatsappLink } from "@/constants/contact";
 import { cn } from "@/lib/utils";
 
@@ -25,4 +25,8 @@ export function WhatsAppLink({
 
 export function ArrowIcon({ className }: { readonly className?: string }) {
   return <FaArrowRight aria-hidden="true" className={cn("size-[0.85em] shrink-0", className)} />;
+}
+
+export function CasesIcon() {
+  return <FaLayerGroup aria-hidden="true" className="size-[1.1em] shrink-0" />;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CasesIcon } from "@/components/ui/Actions";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = { title: "Página não encontrada" };
@@ -16,6 +17,7 @@ export default function NotFound() {
           Voltar ao início
         </Link>
         <Link href="/cases" className="btn btn-glass">
+          <CasesIcon />
           Ver cases
         </Link>
       </PageHeader>

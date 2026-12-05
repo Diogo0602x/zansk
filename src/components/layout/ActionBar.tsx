@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WhatsAppLink } from "@/components/ui/Actions";
+import { CasesIcon, WhatsAppLink } from "@/components/ui/Actions";
 
 /** Ação principal sempre à mão no celular. */
 export function ActionBar() {
@@ -8,6 +8,7 @@ export function ActionBar() {
       <div className="glass pointer-events-auto flex gap-2 rounded-full bg-white/80 p-1.5">
         <WhatsAppLink className="btn btn-primary flex-1" />
         <Link href="/cases" className="btn btn-glass px-5">
+          <CasesIcon />
           Cases
         </Link>
       </div>

@@ -7,7 +7,7 @@ import { CaseStage } from "@/components/home/CaseStage";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ProcessJourney } from "@/components/sections/ProcessJourney";
 import { ServiceExplorer } from "@/components/services/ServiceExplorer";
-import { ArrowIcon, WhatsAppLink } from "@/components/ui/Actions";
+import { ArrowIcon, CasesIcon, WhatsAppLink } from "@/components/ui/Actions";
 import { cases } from "@/constants/cases";
 import { site } from "@/constants/site";
 
@@ -30,6 +30,7 @@ export default function HomePage() {
           <div className="mt-5 hidden justify-center gap-3 md:flex">
             <WhatsAppLink />
             <a href="#cases" className="btn btn-glass">
+              <CasesIcon />
               Ver cases
             </a>
           </div>
