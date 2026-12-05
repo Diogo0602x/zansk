@@ -3,12 +3,11 @@ import type { Metadata } from "next";
 import { CaseScene } from "@/components/cases/CaseScene";
 import { Testimonials } from "@/components/cases/Testimonials";
 import { CaseStage } from "@/components/home/CaseStage";
-import { Reveal } from "@/components/motion";
 import { ClosingCta } from "@/components/sections/ClosingCta";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { ProcessJourney } from "@/components/sections/ProcessJourney";
+import { ServiceExplorer } from "@/components/services/ServiceExplorer";
 import { ArrowIcon, WhatsAppLink } from "@/components/ui/Actions";
 import { cases } from "@/constants/cases";
-import { services } from "@/constants/content";
 import { site } from "@/constants/site";
 
 export const metadata: Metadata = {
@@ -53,45 +52,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="titulo-processo" className="shell py-16 md:py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="titulo-processo" className="headline">
-              Processo claro e entrega consistente
-            </h2>
-            <p className="lead mt-3 max-w-xl">Do diagnóstico à evolução, em sete etapas.</p>
-          </div>
-          <Link href="/processes" className="btn btn-glass">
-            Conhecer o processo
-            <ArrowIcon />
-          </Link>
-        </div>
-        <ProcessSteps />
+      <section aria-labelledby="titulo-processo" className="py-16 md:py-24">
+        <ProcessJourney
+          heading={
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 id="titulo-processo" className="headline">
+                  Processo claro e entrega consistente
+                </h2>
+                <p className="lead mt-3 max-w-xl">
+                  Três fases, sete etapas: do diagnóstico à evolução.
+                </p>
+              </div>
+              <Link href="/processes" className="btn btn-glass">
+                Conhecer o processo
+                <ArrowIcon />
+              </Link>
+            </div>
+          }
+        />
       </section>
 
       <section aria-labelledby="titulo-servicos" className="shell py-16 md:py-24">
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="titulo-servicos" className="headline">
               Do design à entrega
             </h2>
-            <p className="lead mt-3">Do lançamento à evolução do produto.</p>
-            <Link href="/services" className="btn btn-glass mt-6">
-              Ver serviços
-              <ArrowIcon />
-            </Link>
+            <p className="lead mt-3 max-w-xl">Escolha um serviço e experimente a ideia dele.</p>
           </div>
-          <Reveal>
-            <ul className="glass divide-y divide-ink/10 rounded-[1.75rem] px-6">
-              {services.map((service) => (
-                <li key={service.title} className="py-4">
-                  <h3 className="text-xl font-semibold tracking-tight">{service.title}</h3>
-                  <p className="mt-1 text-sm text-ink-soft">{service.description}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <Link href="/services" className="btn btn-glass">
+            Ver serviços
+            <ArrowIcon />
+          </Link>
         </div>
+        <ServiceExplorer />
       </section>
 
       <section aria-labelledby="titulo-depoimentos" className="shell py-16 md:py-20">
