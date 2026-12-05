@@ -1,180 +1,59 @@
-import { Box, Container, Stack, Typography, Card, Image, HeroSection, SectionTitle } from "@/components/ui";
-import { Reveal, Stagger } from "@/components/motion";
-import siteContent from "@/constants/siteContent";
-import {
-  FaSearch,
-  FaClipboardList,
-  FaPencilRuler,
-  FaCode,
-  FaCheckCircle,
-  FaRocket,
-  FaChartLine,
-  FaCalendarCheck,
-  FaEye,
-  FaMedal,
-} from "react-icons/fa";
+import type { Metadata } from "next";
+import { Reveal } from "@/components/motion";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { processBenefits, processSteps } from "@/constants/content";
 
-const { pages } = siteContent;
-const processesContent = pages.processes;
-
-const processDetails = [
-  {
-    title: "Diagnóstico",
-    description: "Entendemos o contexto, objetivo e público do projeto",
-    icon: FaSearch,
-  },
-  {
-    title: "Planejamento",
-    description: "Definimos escopo, cronograma e stack tecnológico",
-    icon: FaClipboardList,
-  },
-  {
-    title: "UX/UI",
-    description: "Criamos wireframes, protótipos e design system",
-    icon: FaPencilRuler,
-  },
-  {
-    title: "Desenvolvimento",
-    description: "Codificamos com qualidade, testes e boas práticas",
-    icon: FaCode,
-  },
-  {
-    title: "Testes",
-    description: "Validamos funcionalidade, performance e segurança",
-    icon: FaCheckCircle,
-  },
-  {
-    title: "Deploy",
-    description: "Colocamos em produção com monitoramento ativo",
-    icon: FaRocket,
-  },
-  {
-    title: "Evolução",
-    description: "Melhoramos continuamente baseado em dados reais",
-    icon: FaChartLine,
-  },
-];
-
-const processBenefits = [
-  {
-    title: "Previsibilidade",
-    description: "Você sabe exatamente o que esperar em cada etapa do projeto.",
-    icon: FaCalendarCheck,
-  },
-  {
-    title: "Transparência",
-    description: "Acompanhamento em tempo real e comunicação constante.",
-    icon: FaEye,
-  },
-  {
-    title: "Qualidade",
-    description: "Cada fase inclui validações rigorosas antes de avançar.",
-    icon: FaMedal,
-  },
-];
+export const metadata: Metadata = {
+  title: "Processos",
+  description: "Sete etapas, do diagnóstico à evolução do produto.",
+  alternates: { canonical: "/processes" },
+};
 
 export default function ProcessesPage() {
   return (
-    <Box>
-      <Reveal as="section" variant="heading">
-        <HeroSection
-          layout="default"
-          title={processesContent.content.headline}
-          subtitle={processesContent.content.steps}
-          backgroundImage={processesContent.images.timeline}
-        />
-      </Reveal>
+    <>
+      <PageHeader
+        eyebrow="Processos"
+        title="Processo simples, previsível e transparente"
+        text="Sete etapas, do diagnóstico à evolução."
+      />
 
-      <Box className="py-20 lg:py-28 bg-gray-50/50">
-        <Container>
-          <Stagger as="div" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" childSelector="[data-stagger-item]">
-            {processDetails.map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <Card key={index} data-stagger-item variant="glass" padding="lg">
-                  <Stack spacing="md">
-                    <Box className="flex items-center gap-3">
-                      <Box className="flex items-center justify-center w-10 h-10 rounded-full bg-accent-100 text-accent-600 border border-accent-200">
-                        <Icon className="text-lg" />
-                      </Box>
-                      <Typography variant="subtitle" weight="semibold" className="text-gray-900">
-                        {step.title}
-                      </Typography>
-                    </Box>
-                    <Typography variant="body" className="text-gray-600 leading-relaxed">
-                      {step.description}
-                    </Typography>
-                  </Stack>
-                </Card>
-              );
-            })}
-          </Stagger>
-        </Container>
-      </Box>
-
-      <Box className="py-20 lg:py-28">
-        <Container>
-          <Stagger as="div" className="grid grid-cols-1 lg:grid-cols-2 gap-6" childSelector="[data-stagger-item]">
-            <Card data-stagger-item variant="glass" padding="none" className="overflow-hidden aspect-video relative shadow-lg">
-              <Image
-                src={processesContent.images.timeline}
-                alt="Timeline"
-                fill
-                className="object-cover"
+      <ol className="shell max-w-3xl">
+        {processSteps.map((step, index) => (
+          <li key={step.title} className="relative flex gap-4 pb-5 last:pb-0 sm:gap-6">
+            {index < processSteps.length - 1 ? (
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-[calc(1rem+1.375rem)] top-14 w-0.5 bg-violet/30 sm:left-[calc(2rem+1.375rem)]"
               />
-            </Card>
-            <Card data-stagger-item variant="glass" padding="none" className="overflow-hidden aspect-video relative shadow-lg">
-              <Image
-                src={processesContent.images.workshop}
-                alt="Workshop"
-                fill
-                className="object-cover"
-              />
-            </Card>
-          </Stagger>
-        </Container>
-      </Box>
-
-      <Box className="py-20 lg:py-28 bg-gray-50/50">
-        <Container>
-          <Stack spacing="xl">
-            <Reveal as="div" variant="heading">
-              <SectionTitle align="center" subtitle="Uma metodologia testada e aprovada por dezenas de projetos">
-                Por que nosso processo funciona
-              </SectionTitle>
+            ) : null}
+            <span className="mt-3 flex size-11 shrink-0 items-center justify-center rounded-full bg-violet font-semibold text-white">
+              {index + 1}
+            </span>
+            <Reveal className="glass flex-1 rounded-[1.5rem] p-5">
+              <h2 className="text-xl font-semibold tracking-tight">{step.title}</h2>
+              <p className="mt-1.5 text-ink-soft">{step.description}</p>
             </Reveal>
-            <Stagger as="div" className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8" childSelector="[data-stagger-item]">
-              {processBenefits.map((benefit) => {
-                const Icon = benefit.icon;
+          </li>
+        ))}
+      </ol>
 
-                return (
-                  <Card key={benefit.title} data-stagger-item variant="glass" padding="lg" className="relative overflow-hidden border-accent-200/50">
-                    <Box className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent-500 via-accent-300 to-transparent" />
-                    <Stack spacing="md">
-                      <Box className="flex items-start justify-between gap-4">
-                        <Box className="space-y-2">
-                          <Typography variant="subtitle" as="h3" weight="semibold" className="text-gray-900">
-                            {benefit.title}
-                          </Typography>
-                          <Typography variant="caption" as="span" className="inline-flex rounded-full bg-gray-100 border border-gray-200 px-2.5 py-1 text-xs text-gray-600">
-                            Diferencial de entrega
-                          </Typography>
-                        </Box>
-                        <Box className="w-11 h-11 rounded-xl border border-accent-200 bg-gradient-to-br from-accent-100 to-accent-50 text-accent-600 flex items-center justify-center">
-                          <Icon className="text-base" />
-                        </Box>
-                      </Box>
-                      <Typography variant="body" className="text-gray-600 leading-relaxed">
-                        {benefit.description}
-                      </Typography>
-                    </Stack>
-                  </Card>
-                );
-              })}
-            </Stagger>
-          </Stack>
-        </Container>
-      </Box>
-    </Box>
+      <section aria-labelledby="titulo-porque" className="shell pt-20 md:pt-28">
+        <h2 id="titulo-porque" className="headline mb-8 md:text-center">
+          Por que esse processo funciona
+        </h2>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {processBenefits.map((benefit) => (
+            <li key={benefit.title} className="glass rounded-[1.75rem] p-6">
+              <h3 className="text-xl font-semibold">{benefit.title}</h3>
+              <p className="mt-2 leading-relaxed text-ink-soft">{benefit.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <ClosingCta />
+    </>
   );
 }

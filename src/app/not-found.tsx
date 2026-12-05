@@ -1,36 +1,24 @@
-import { Container, Stack, Typography, Button, Box } from "@/components/ui";
-import { FaExclamationTriangle, FaHome } from "react-icons/fa";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/ui/PageHeader";
+
+export const metadata: Metadata = { title: "Página não encontrada" };
 
 export default function NotFound() {
   return (
-    <Box className="min-h-[60vh] flex items-center justify-center">
-      <Container>
-        <Stack align="center" spacing="lg">
-          <Box className="flex items-center justify-center w-24 h-24 rounded-full bg-primary/10 border-2 border-primary/20 mb-4">
-            <FaExclamationTriangle className="text-primary text-4xl" />
-          </Box>
-          <Typography variant="display" as="h1" weight="bold" align="center">
-            404
-          </Typography>
-          <Typography variant="title" align="center" className="text-secondary-300">
-            Página não encontrada
-          </Typography>
-          <Typography variant="body" align="center" className="text-secondary-400 max-w-md">
-            A página que você está procurando não existe ou foi movida.
-          </Typography>
-          <Link href="/">
-            <Button variant="solid" size="lg" className="group">
-              <Box className="flex items-center gap-2">
-                <FaHome className="group-hover:scale-110 transition-transform" />
-                <Typography variant="body" weight="medium">
-                  Voltar para Home
-                </Typography>
-              </Box>
-            </Button>
-          </Link>
-        </Stack>
-      </Container>
-    </Box>
+    <div className="pb-24">
+      <PageHeader
+        eyebrow="Erro 404"
+        title="Página não encontrada"
+        text="A página que você está procurando não existe ou foi movida."
+      >
+        <Link href="/" className="btn btn-primary">
+          Voltar ao início
+        </Link>
+        <Link href="/cases" className="btn btn-glass">
+          Ver cases
+        </Link>
+      </PageHeader>
+    </div>
   );
 }
