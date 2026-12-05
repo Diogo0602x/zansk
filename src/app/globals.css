@@ -225,6 +225,35 @@
 
 .stage-panel {
   animation: stage-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Celular: as abas ficam em cima, e o que muda aparece logo abaixo delas. */
+@media (max-width: 767px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage-dock {
+    order: -1;
+    width: 100%;
+    margin: 0 0 0.6rem;
+  }
+
+  .stage-main .frame-screen {
+    width: 100%;
+    max-height: max(17rem, calc(100svh - 19.5rem));
+  }
+
+  .stage-flat .stage-main .frame-screen {
+    max-height: none;
+  }
+
+  /* A tela da frente menor, para não cobrir os setores da maquete. */
+  .stage-panel:not(.stage-flat) .stage-front {
+    width: 27%;
+  }
 }
 
 @keyframes stage-in {

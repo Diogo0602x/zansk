@@ -2,13 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
 import type { CaseStudy } from "@/constants/cases";
 import { CaseVideo } from "@/components/cases/CaseVideo";
 import { ArrowIcon } from "@/components/ui/Actions";
 import { loadMotionModules } from "@/lib/motion/engine";
 import { usePrefersReducedMotion } from "@/lib/motion/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
+
+/** Onde o palco para no celular, logo abaixo do cabeçalho. */
+const STAGE_TOP = 84;
 
 interface CaseStageProps {
   readonly items: readonly CaseStudy[];
@@ -19,6 +28,8 @@ export function CaseStage({ items }: CaseStageProps) {
   const [index, setIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const sceneRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const reducedMotion = usePrefersReducedMotion();
   const active = items[index];
   // Só a maquete tem camadas sobrepostas; as capturas aparecem inteiras, lado a lado.
@@ -52,6 +63,33 @@ export function CaseStage({ items }: CaseStageProps) {
     };
   }, [reducedMotion, layered, index]);
 
+  /** Troca o case e, no celular, leva o palco inteiro para a tela. */
+  const select = (next: number) => {
+    setIndex(next);
+    const stage = stageRef.current;
+    if (!stage || !window.matchMedia("(max-width: 767px)").matches) return;
+    const { top } = stage.getBoundingClientRect();
+    if (Math.abs(top - STAGE_TOP) < 8) return;
+    window.scrollTo({
+      top: window.scrollY + top - STAGE_TOP,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  };
+
+  // Deslizar o dedo sobre o palco também troca de case.
+  const onPointerDown = (event: PointerEvent) => {
+    swipe.current =
+      event.pointerType === "mouse" ? null : { x: event.clientX, y: event.clientY };
+  };
+  const onPointerUp = (event: PointerEvent) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(event.clientY - start.y) * 1.4) return;
+    select((index + (dx < 0 ? 1 : items.length - 1)) % items.length);
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     const last = items.length - 1;
     const next = {
@@ -62,18 +100,21 @@ export function CaseStage({ items }: CaseStageProps) {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    setIndex(next);
+    select(next);
     tabs.current[next]?.focus();
   };
 
   return (
-    <div className="stage shell">
+    <div ref={stageRef} className="stage shell">
       <div
         ref={sceneRef}
         key={active.slug}
         id="palco-painel"
         role="tabpanel"
         aria-labelledby={`palco-${active.slug}`}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (swipe.current = null)}
         className={cn("stage-panel", !layered && "stage-flat")}
       >
         <div className="stage-scene">
@@ -147,7 +188,7 @@ export function CaseStage({ items }: CaseStageProps) {
               aria-selected={selected}
               aria-controls="palco-painel"
               tabIndex={selected ? 0 : -1}
-              onClick={() => setIndex(position)}
+              onClick={() => select(position)}
               onKeyDown={onKeyDown}
               className={cn(
                 "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl p-1 text-[0.68rem] font-semibold leading-tight transition-colors md:flex-initial md:flex-row md:gap-2.5 md:pr-4 md:text-[0.82rem]",
@@ -160,7 +201,7 @@ export function CaseStage({ items }: CaseStageProps) {
                 width={116}
                 height={73}
                 sizes="116px"
-                className="h-9 w-full rounded-xl object-cover md:h-10 md:w-16"
+                className="h-7 w-full rounded-xl object-cover md:h-10 md:w-16"
               />
               <span className="text-center md:whitespace-nowrap">{item.name}</span>
             </button>
