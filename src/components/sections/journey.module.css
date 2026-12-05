@@ -109,20 +109,13 @@
 }
 
 .current {
-  background: #14151a;
-  color: #fff;
-}
-
-.current .text {
-  color: rgb(255 255 255 / 0.82);
-}
-
-.current .phase {
-  color: #c9beff;
+  border-color: #5238d6;
+  background: #fff;
+  box-shadow: 0 30px 60px -26px rgb(82 56 214 / 0.55);
 }
 
 .current .number {
-  color: rgb(255 255 255 / 0.14);
+  color: rgb(82 56 214 / 0.28);
 }
 
 .current .icon {
