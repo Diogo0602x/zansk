@@ -5,18 +5,18 @@ import { cases } from "@/constants/cases";
 import { navigation, site } from "@/constants/site";
 import { BrandMark } from "@/components/ui/BrandMark";
 
-const linkClass = "inline-flex min-h-11 items-center gap-2 text-white/75 hover:text-white";
+const linkClass = "inline-flex min-h-11 items-center gap-2 text-ink-soft hover:text-ink";
 
 export function Footer() {
   return (
-    <footer className="site-footer mt-auto bg-ink text-white">
-      <div className="shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="site-footer glass mt-auto rounded-t-[2.25rem]">
+      <div className="rise-list shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-3 text-xl font-semibold">
-            <BrandMark className="size-9" />
+            <BrandMark className="size-12 text-silver" />
             {site.name}
           </p>
-          <p className="mt-4 max-w-xs text-white/70">{site.headline}.</p>
+          <p className="mt-4 max-w-xs text-ink-soft">{site.headline}.</p>
         </div>
 
         <nav aria-label="Rodapé">
@@ -79,7 +79,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="shell border-t border-white/10 py-6 text-sm text-white/60">
+      <p className="shell border-t border-ink/10 py-6 text-sm text-ink-soft">
         © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
       </p>
     </footer>

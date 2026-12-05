@@ -38,7 +38,7 @@ export default function ContactPage() {
 
       <div className="shell grid max-w-5xl gap-5 pb-20 md:pb-28 lg:grid-cols-[1.3fr_1fr]">
         <BriefingForm />
-        <ul className="grid content-start gap-4">
+        <ul className="rise-list grid content-start gap-4">
           {channels.map(({ label, detail, href, icon: Icon }) => (
             <li key={label}>
               <a
@@ -48,14 +48,14 @@ export default function ContactPage() {
                   : {})}
                 className="glass flex items-center gap-4 rounded-[1.75rem] p-5 hover:bg-white"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-violet text-white">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-white">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{label}</span>
                   <span className="block break-words text-sm text-ink-soft">{detail}</span>
                 </span>
-                <ArrowIcon className="text-violet" />
+                <ArrowIcon className="text-silver-deep" />
               </a>
             </li>
           ))}

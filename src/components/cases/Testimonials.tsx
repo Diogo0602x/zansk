@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function Testimonials() {
   return (
-    <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="rise-list grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {testimonials.map((item) => (
         <li key={item.name} className="glass flex flex-col rounded-[1.75rem] p-6 sm:p-8">
           <blockquote className="text-lg leading-relaxed">
@@ -28,7 +28,7 @@ export function Testimonials() {
           </div>
           <Link
             href={`/cases/${item.caseSlug}`}
-            className="mt-4 inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-violet"
+            className="mt-4 inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-silver-deep"
           >
             Ver o projeto
             <span className="sr-only"> de {item.name}</span>

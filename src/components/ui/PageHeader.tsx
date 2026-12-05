@@ -10,7 +10,9 @@ interface PageHeaderProps {
 export function PageHeader({ eyebrow, title, text, children }: PageHeaderProps) {
   return (
     <header className="shell pb-10 pt-32 text-center md:pb-14 md:pt-40">
-      <p className="mb-4 text-sm font-semibold text-violet">{eyebrow}</p>
+      <p className="glass mx-auto mb-5 w-fit rounded-full px-4 py-2 text-sm font-semibold text-silver-deep">
+        {eyebrow}
+      </p>
       <h1 className="display mx-auto max-w-4xl">{title}</h1>
       {text ? <p className="lead mx-auto mt-5 max-w-2xl">{text}</p> : null}
       {children ? (

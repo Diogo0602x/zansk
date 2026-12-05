@@ -163,7 +163,7 @@ export default async function CasePage({ params }: CasePageProps) {
             <span className="block text-sm text-ink-soft">Próximo case</span>
             <span className="headline block">{next.name}</span>
           </span>
-          <ArrowIcon className="size-6 text-violet" />
+          <ArrowIcon className="size-6 text-silver-deep" />
         </Link>
       </section>
 

@@ -119,7 +119,7 @@ export function ServiceExplorer() {
             {active.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="rounded-full bg-violet-mist px-3 py-1.5 text-sm font-medium text-violet-deep"
+                className="rounded-full bg-silver-mist px-3 py-1.5 text-sm font-medium text-ink"
               >
                 {highlight}
               </li>

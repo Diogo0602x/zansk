@@ -33,7 +33,7 @@ export default function ProcessesPage() {
         <h2 id="titulo-porque" className="headline mb-8 md:text-center">
           Por que esse processo funciona
         </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="rise-list grid gap-4 md:grid-cols-3">
           {processBenefits.map((benefit) => (
             <li key={benefit.title} className="glass rounded-[1.75rem] p-6">
               <h3 className="text-xl font-semibold">{benefit.title}</h3>

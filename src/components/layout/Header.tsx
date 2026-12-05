@@ -111,7 +111,7 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "flex min-h-12 items-center justify-between rounded-2xl px-4 text-xl font-semibold tracking-tight hover:bg-white",
-                        active && "bg-violet text-white hover:bg-violet"
+                        active && "bg-ink text-white hover:bg-ink"
                       )}
                     >
                       {item.label}

@@ -5,7 +5,7 @@ import { FaEnvelope, FaWhatsapp } from "react-icons/fa6";
 import { mailtoLink, whatsappLink } from "@/constants/contact";
 
 const fieldClass =
-  "mt-2 w-full rounded-2xl border border-ink/20 bg-white px-4 py-3 text-base text-ink focus:border-violet";
+  "mt-2 w-full rounded-2xl border border-ink/20 bg-white px-4 py-3 text-base text-ink focus:border-ink";
 
 /**
  * Monta a mensagem no aparelho do visitante e abre o WhatsApp ou o e-mail.
@@ -77,7 +77,7 @@ export function BriefingForm() {
               href={opened}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-violet underline"
+              className="font-semibold text-silver-deep underline"
             >
               Abrir a conversa
             </a>

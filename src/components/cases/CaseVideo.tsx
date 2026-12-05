@@ -52,7 +52,7 @@ export function CaseVideo({ screen, title = screen.label, className }: CaseVideo
         <button
           type="button"
           onClick={toggle}
-          className="flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-violet hover:bg-white/80"
+          className="flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-silver-deep hover:bg-white/80"
         >
           {playing ? <FaPause aria-hidden="true" /> : <FaPlay aria-hidden="true" />}
           {playing ? "Pausar" : "Girar"}

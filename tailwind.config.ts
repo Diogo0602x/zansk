@@ -5,9 +5,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "#F4F2EE",
+        canvas: "#F3F4F5",
         ink: { DEFAULT: "#14151A", soft: "#4B4D57" },
-        violet: { DEFAULT: "#5238D6", deep: "#3D27B0", mist: "#E9E4FF" },
+        // Cores da logo: o prata do "Z" e o grafite que garante leitura.
+        silver: { DEFAULT: "#B3B3B3", mist: "#E7E8EA", deep: "#3A3D44" },
         // Atmosfera própria de cada case, sempre dentro da moldura Zansk.
         cerrado: { DEFAULT: "#1F3B2E", accent: "#CFE8B8" },
         toga: { DEFAULT: "#0E1A38", accent: "#E4C88A" },

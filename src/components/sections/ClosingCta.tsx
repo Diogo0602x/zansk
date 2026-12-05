@@ -18,7 +18,7 @@ export function ClosingCta({
       <div className="glass relative overflow-hidden rounded-[2.25rem]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_100%,rgb(82_56_214/0.2),transparent_70%),radial-gradient(50%_65%_at_0%_0%,rgb(255_170_130/0.3),transparent_70%),radial-gradient(40%_55%_at_55%_0%,rgb(110_220_180/0.16),transparent_70%)]"
+          className="absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_100%,rgb(130_135_148/0.3),transparent_70%),radial-gradient(50%_65%_at_0%_0%,rgb(255_255_255/0.95),transparent_70%),radial-gradient(45%_60%_at_45%_100%,rgb(179_179_179/0.3),transparent_70%)]"
         />
         <ZField />
         <div className="pointer-events-none relative flex flex-col justify-center px-6 pb-14 pt-60 text-center lg:min-h-[32rem] lg:px-16 lg:py-16 lg:text-left">

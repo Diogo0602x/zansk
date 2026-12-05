@@ -25,7 +25,7 @@ export default function TeamPage() {
         <p className="lead mb-8 max-w-2xl md:mx-auto md:text-center">
           Investimos em pessoas que valorizam qualidade, aprendizado contínuo e colaboração genuína.
         </p>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="rise-list grid gap-4 md:grid-cols-3">
           {culture.map((item) => (
             <li key={item} className="glass rounded-[1.75rem] p-6 text-xl font-semibold">
               {item}

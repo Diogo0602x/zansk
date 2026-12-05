@@ -125,7 +125,7 @@ export function CaseStage({ items }: CaseStageProps) {
             {active.spotlight.title}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">{active.spotlight.text}</p>
-          <Link href={`/cases/${active.slug}`} className="btn btn-violet mt-4 min-h-11 text-sm">
+          <Link href={`/cases/${active.slug}`} className="btn btn-primary mt-4 min-h-11 text-sm">
             Ver o case
             <ArrowIcon />
           </Link>
@@ -151,7 +151,7 @@ export function CaseStage({ items }: CaseStageProps) {
               onKeyDown={onKeyDown}
               className={cn(
                 "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl p-1 text-[0.68rem] font-semibold leading-tight transition-colors md:flex-initial md:flex-row md:gap-2.5 md:pr-4 md:text-[0.82rem]",
-                selected ? "bg-violet text-white" : "hover:bg-white/80"
+                selected ? "bg-ink text-white" : "hover:bg-white/80"
               )}
             >
               <Image

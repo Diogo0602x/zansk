@@ -21,7 +21,7 @@ export default function AboutPage() {
         text="A Zansk Tech nasceu para simplificar o digital. Atuamos de ponta a ponta, unindo UX, engenharia e estratégia para entregar soluções eficientes, escaláveis e bem construídas."
       />
 
-      <ul className="shell grid gap-4 md:grid-cols-3">
+      <ul className="rise-list shell grid gap-4 md:grid-cols-3">
         {cases.map((item) => (
           <li key={item.slug}>
             <Link href={`/cases/${item.slug}`} className="glass frame block">
@@ -45,7 +45,7 @@ export default function AboutPage() {
         <h2 id="titulo-valores" className="headline mb-8 md:text-center">
           Nossos valores
         </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="rise-list grid gap-4 md:grid-cols-3">
           {values.map((value) => (
             <li key={value.title} className="glass rounded-[1.75rem] p-6">
               <h3 className="text-xl font-semibold">{value.title}</h3>

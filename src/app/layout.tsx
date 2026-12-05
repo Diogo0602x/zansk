@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
 import { ActionBar, Footer, Header } from "@/components/layout";
+import { GlassSheen } from "@/components/motion/GlassSheen";
 import { site } from "@/constants/site";
 import "./globals.css";
 
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F2EE",
+  themeColor: "#F3F4F5",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <ActionBar />
+        <GlassSheen />
       </body>
     </html>
   );
