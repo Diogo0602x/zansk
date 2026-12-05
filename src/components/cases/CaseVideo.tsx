@@ -6,6 +6,8 @@ import type { Screen } from "@/constants/cases";
 import { usePrefersReducedMotion } from "@/lib/motion/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
+const NARROW = "(max-width: 639px)";
+
 interface CaseVideoProps {
   readonly screen: Screen;
   readonly title?: string;
@@ -59,11 +61,23 @@ export function CaseVideo({ screen, title = screen.label, className }: CaseVideo
           <span className="sr-only"> a maquete</span>
         </button>
       </figcaption>
-      <div className="frame-screen aspect-[4/5] sm:aspect-[1280/562] [&>video]:sm:object-center">
+      <div className="frame-screen aspect-[4/5] sm:aspect-[1920/844]">
+        {/* Quadro parado por baixo do vídeo: cada largura baixa só o seu. */}
+        <picture>
+          {screen.portrait ? (
+            <source media={NARROW} srcSet={screen.portrait.src} />
+          ) : null}
+          <img
+            src={screen.src}
+            alt=""
+            width={screen.width}
+            height={screen.height}
+            className="absolute inset-0 size-full object-cover"
+          />
+        </picture>
         <video
           ref={videoRef}
-          className="absolute inset-0 size-full object-cover object-[68%_center]"
-          poster={screen.src}
+          className="absolute inset-0 size-full object-cover"
           muted
           loop
           playsInline
@@ -72,6 +86,9 @@ export function CaseVideo({ screen, title = screen.label, className }: CaseVideo
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >
+          {screen.portrait ? (
+            <source media={NARROW} src={screen.portrait.video} type="video/mp4" />
+          ) : null}
           <source src={screen.video} type="video/mp4" />
         </video>
       </div>

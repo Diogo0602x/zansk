@@ -15,6 +15,8 @@ export interface Shot {
 export interface Screen extends Shot {
   /** Vídeo curto, sem som, gravado da própria interface. `src` vira o quadro parado. */
   readonly video?: string;
+  /** Mesma gravação enquadrada em pé (4:5), para telas estreitas. */
+  readonly portrait?: { readonly src: string; readonly video: string };
   readonly label: string;
 }
 
@@ -104,10 +106,14 @@ export const cases: readonly CaseStudy[] = [
     url: "https://www.villaparaiso.com.br/",
     newVersionOnline: false,
     main: {
-      src: `${villa}/maquete-poster-2612.webp`,
-      video: `${villa}/maquete-giro-2612.mp4`,
-      width: 1280,
-      height: 562,
+      src: `${villa}/maquete-poster-2612hd.webp`,
+      video: `${villa}/maquete-giro-2612hd.mp4`,
+      portrait: {
+        src: `${villa}/maquete-poster-retrato-2612hd.webp`,
+        video: `${villa}/maquete-giro-retrato-2612hd.mp4`,
+      },
+      width: 1920,
+      height: 844,
       alt: "Maquete 3D da Villa Paraíso, com os setores coloridos, a BR-060 e os pontos de referência",
       label: "Maquete 3D",
     },
@@ -148,10 +154,10 @@ export const cases: readonly CaseStudy[] = [
         "Sobrevoo com foto de drone da fazenda"
       ),
       {
-        src: `${villa}/maquete-poster-2612.webp`,
-        video: `${villa}/maquete-giro-2612.mp4`,
-        width: 1280,
-        height: 562,
+        src: `${villa}/maquete-poster-2612hd.webp`,
+        video: `${villa}/maquete-giro-2612hd.mp4`,
+        width: 1920,
+        height: 844,
         label: "Maquete 3D",
         text: "As 138 glebas sobre o terreno, para girar e escolher.",
         alt: "Maquete 3D girando, com os setores coloridos e a BR-060",
@@ -170,9 +176,9 @@ export const cases: readonly CaseStudy[] = [
     ],
     gallery: [
       {
-        src: `${villa}/maquete-2612.webp`,
-        width: 1424,
-        height: 626,
+        src: `${villa}/maquete-2612hd.webp`,
+        width: 2400,
+        height: 1055,
         alt: "Vista aberta da maquete 3D com o entorno da fazenda",
         caption: "A maquete com os nove setores e o entorno pela BR-060.",
       },
