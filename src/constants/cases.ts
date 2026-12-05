@@ -134,6 +134,12 @@ export const cases: readonly CaseStudy[] = [
       "Tela inicial da Villa Paraíso no celular, com miniaturas de paisagens"
     ),
     tour: [
+      screen(
+        `${villa}/home-desktop-2612c.webp`,
+        "Abertura",
+        "Paisagem real em tela cheia, com a maquete a um toque.",
+        "Abertura do novo site da Villa Paraíso, com a paisagem do Cerrado"
+      ),
       {
         src: `${villa}/maquete-poster-2612hd.webp`,
         video: `${villa}/maquete-giro-2612hd.mp4`,
@@ -144,12 +150,6 @@ export const cases: readonly CaseStudy[] = [
         text: "As 138 glebas sobre o terreno, para girar e escolher.",
         alt: "Maquete 3D girando, com os setores coloridos e a BR-060",
       },
-      screen(
-        `${villa}/home-desktop-2612c.webp`,
-        "Abertura",
-        "Paisagem real em tela cheia, com a maquete a um toque.",
-        "Abertura do novo site da Villa Paraíso, com o Cerrado ao entardecer"
-      ),
       handset(
         `${villa}/home-celular-2612c.webp`,
         "A abertura pensada para a tela do celular.",
@@ -158,15 +158,15 @@ export const cases: readonly CaseStudy[] = [
     ],
     gallery: [
       {
+        ...desktop(`${villa}/home-desktop-2612c.webp`, "Abertura do novo site da Villa Paraíso"),
+        caption: "Abertura em tela cheia, com a maquete a um toque.",
+      },
+      {
         src: `${villa}/maquete-2612hd.webp`,
         width: 2400,
         height: 1055,
         alt: "Vista aberta da maquete 3D com o entorno da fazenda",
         caption: "A maquete com os nove setores e o entorno pela BR-060.",
-      },
-      {
-        ...desktop(`${villa}/home-desktop-2612c.webp`, "Abertura do novo site da Villa Paraíso"),
-        caption: "Abertura em tela cheia, com a maquete a um toque.",
       },
     ],
     before: {
