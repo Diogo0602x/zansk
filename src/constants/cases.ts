@@ -109,7 +109,7 @@ export const cases: readonly CaseStudy[] = [
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "three.js"],
     url: "https://www.villaparaiso.com.br/",
-    newVersionOnline: false,
+    newVersionOnline: true,
     main: {
       src: `${villa}/maquete-poster-2612hd.webp`,
       video: `${villa}/maquete-giro-2612hd.mp4`,
