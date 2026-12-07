@@ -302,100 +302,109 @@ export const cases: readonly CaseStudy[] = [
     slug: "emmanuel-nascimento",
     name: "Emmanuel Nascimento",
     client: "Advocacia · OAB/DF 61.336",
-    kind: "Site institucional para advocacia",
+    kind: "Redesign institucional",
     logo: `${emmanuel}/logo-2612.webp`,
     tone: "toga",
     summary:
-      "Presença digital sóbria para o Dr. Emmanuel Nascimento: leitura confortável, áreas de atuação organizadas e temas claro e escuro.",
+      "Redesign completo para o Dr. Emmanuel Nascimento: saiu de um layout em cartões simples para uma presença editorial sóbria, com páginas por área e blog em formato de revista.",
     spotlight: {
-      title: "Sobriedade em dois temas",
-      text: "O mesmo cuidado de leitura no claro e no escuro, do computador ao celular.",
+      title: "Redesign completo, do antes ao depois",
+      text: "Nova hierarquia editorial, áreas de atuação organizadas na abertura e blog em formato de revista.",
     },
     features: [
       {
-        title: "Temas claro e escuro",
-        text: "Um visual executivo que se mantém legível nos dois.",
+        title: "Redesign editorial",
+        text: "Saiu de cartões simples para um visual executivo sóbrio, com cabeçalho em vidro e leitura confortável.",
       },
       {
         title: "Uma página por área",
-        text: "Cada área de atuação com texto próprio e contato direto.",
+        text: "As seis áreas de atuação organizadas na abertura, cada uma com página própria e contato direto.",
       },
       {
-        title: "Blog com sumário",
-        text: "Artigos em formato de revista, com índice dentro do texto.",
+        title: "Blog em formato de revista",
+        text: "Artigos com busca, filtro por tema, barra de progresso e sumário fixo dentro do texto.",
       },
       {
-        title: "Movimento discreto",
-        text: "Revelação e profundidade leves, respeitando quem pede menos movimento.",
+        title: "Desempenho e movimento discreto",
+        text: "Mapa e imagens carregados sob demanda, animações leves e respeito a quem reduz movimento.",
       },
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion"],
     url: "https://www.emmanuelnascimentoadv.com.br/",
     newVersionOnline: true,
     main: {
-      src: `${emmanuel}/temas-poster-0712.webp`,
-      video: `${emmanuel}/temas-0712.mp4`,
+      src: `${emmanuel}/redesign-poster-0712.webp`,
+      video: `${emmanuel}/redesign-0712.mp4`,
       portrait: {
-        src: `${emmanuel}/temas-poster-retrato-0712.webp`,
-        video: `${emmanuel}/temas-retrato-0712.mp4`,
+        src: `${emmanuel}/redesign-poster-retrato-0712.webp`,
+        video: `${emmanuel}/redesign-retrato-0712.mp4`,
       },
       width: 1920,
       height: 844,
-      alt: "Tela inicial do site de Emmanuel Nascimento passando do tema escuro ao claro",
-      label: "Claro e escuro",
-      playLabel: "Tocar",
+      alt: "Comparação antes e depois da tela inicial do site de Emmanuel Nascimento, da primeira versão para o redesign atual",
+      label: "Antes e depois",
+      playLabel: "Comparar",
     },
     cover: desktop(
       `${emmanuel}/home-claro-2612b.webp`,
-      "Tela inicial do site de Emmanuel Nascimento no tema claro"
+      "Tela inicial do redesign do site de Emmanuel Nascimento"
     ),
-    og: `${emmanuel}/og-0712.jpg`,
+    og: `${emmanuel}/og-0712b.jpg`,
     captured: "05 e 07/12/2026",
     home: {
       ...desktop(
-        `${emmanuel}/home-escuro-2612b.webp`,
-        "Tela inicial do site de Emmanuel Nascimento no tema escuro"
+        `${emmanuel}/home-claro-2612b.webp`,
+        "Nova versão da tela inicial do site de Emmanuel Nascimento"
       ),
-      label: "Tema escuro",
+      label: "Nova versão",
     },
     mobile: phone(`${emmanuel}/home-celular-2612b.webp`, "Site de Emmanuel Nascimento no celular"),
     tour: [
       {
-        src: `${emmanuel}/temas-poster-0712.webp`,
-        video: `${emmanuel}/temas-0712.mp4`,
-        small: `${emmanuel}/temas-960-0712.mp4`,
+        src: `${emmanuel}/redesign-poster-0712.webp`,
+        video: `${emmanuel}/redesign-0712.mp4`,
+        small: `${emmanuel}/redesign-960-0712.mp4`,
         width: 1920,
         height: 844,
-        label: "Tela inicial",
-        text: "Nome, OAB e contato logo na abertura, nos dois temas.",
-        alt: "Tela inicial do site de Emmanuel Nascimento nos temas escuro e claro",
+        label: "Antes e depois",
+        text: "Da primeira versão em cartões simples para o redesign editorial atual.",
+        alt: "Comparação antes e depois da tela inicial do site de Emmanuel Nascimento",
       },
       screen(
         `${emmanuel}/areas-2612.webp`,
         "Áreas de atuação",
-        "As áreas organizadas, cada uma com sua página.",
-        "Cartões das áreas de atuação no tema escuro"
+        "Nova faixa na abertura com as seis áreas, cada uma com sua página.",
+        "Faixa das seis áreas de atuação no novo site de Emmanuel Nascimento"
       ),
       handset(
         `${emmanuel}/home-celular-2612b.webp`,
-        "Os mesmos temas e contatos no celular.",
-        "Site de Emmanuel Nascimento no celular, tema escuro"
+        "A mesma hierarquia editorial e acesso direto no celular.",
+        "Site de Emmanuel Nascimento no celular"
       ),
     ],
     gallery: [
       {
-        ...desktop(`${emmanuel}/home-claro-2612b.webp`, "Tela inicial no tema claro"),
-        caption: "Tela inicial, tema claro.",
+        ...desktop(
+          `${emmanuel}/home-claro-2612b.webp`,
+          "Tela inicial do novo site de Emmanuel Nascimento"
+        ),
+        caption: "Nova abertura editorial, com retrato emoldurado e cabeçalho em vidro.",
       },
       {
-        ...desktop(`${emmanuel}/home-escuro-2612b.webp`, "Tela inicial no tema escuro"),
-        caption: "Tela inicial, tema escuro.",
+        ...desktop(`${emmanuel}/areas-2612.webp`, "Faixa de áreas de atuação na página inicial"),
+        caption: "Índice das seis áreas de atuação direto na abertura.",
       },
       {
-        ...desktop(`${emmanuel}/direito-medico-2612b.webp`, "Página de Direito Médico"),
-        caption: "Página de uma área de atuação.",
+        ...desktop(`${emmanuel}/direito-medico-2612b.webp`, "Página dedicada de Direito Médico"),
+        caption: "Página própria de uma área de atuação, em padrão editorial.",
       },
     ],
+    before: {
+      src: `${emmanuel}/antes-home-0712.webp`,
+      width: 1425,
+      height: 900,
+      alt: "Primeira versão do site de Emmanuel Nascimento, antes do redesign editorial",
+    },
   },
 ];
 
