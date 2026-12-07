@@ -306,7 +306,7 @@ export const cases: readonly CaseStudy[] = [
     logo: `${emmanuel}/logo-2612.webp`,
     tone: "toga",
     summary:
-      "Redesign completo para o Dr. Emmanuel Nascimento: saiu de um layout em cartões simples para uma presença editorial sóbria, com páginas por área e blog em formato de revista.",
+      "Redesign completo para o Dr. Emmanuel Nascimento: do site antigo a uma presença editorial sóbria, com seis áreas de atuação em páginas próprias e blog em formato de revista.",
     spotlight: {
       title: "Redesign completo, do antes ao depois",
       text: "Nova hierarquia editorial, áreas de atuação organizadas na abertura e blog em formato de revista.",
@@ -314,7 +314,7 @@ export const cases: readonly CaseStudy[] = [
     features: [
       {
         title: "Redesign editorial",
-        text: "Saiu de cartões simples para um visual executivo sóbrio, com cabeçalho em vidro e leitura confortável.",
+        text: "Nova hierarquia visual e arquitetura completa, com cabeçalho em vidro e leitura confortável.",
       },
       {
         title: "Uma página por área",
@@ -333,15 +333,15 @@ export const cases: readonly CaseStudy[] = [
     url: "https://www.emmanuelnascimentoadv.com.br/",
     newVersionOnline: true,
     main: {
-      src: `${emmanuel}/redesign-poster-0712.webp`,
-      video: `${emmanuel}/redesign-0712.mp4`,
+      src: `${emmanuel}/redesign-poster-0712b.webp`,
+      video: `${emmanuel}/redesign-0712b.mp4`,
       portrait: {
-        src: `${emmanuel}/redesign-poster-retrato-0712.webp`,
-        video: `${emmanuel}/redesign-retrato-0712.mp4`,
+        src: `${emmanuel}/redesign-poster-retrato-0712b.webp`,
+        video: `${emmanuel}/redesign-retrato-0712b.mp4`,
       },
       width: 1920,
       height: 844,
-      alt: "Comparação antes e depois da tela inicial do site de Emmanuel Nascimento, da primeira versão para o redesign atual",
+      alt: "Comparação antes e depois da tela inicial do site de Emmanuel Nascimento, do site antigo para o redesign atual",
       label: "Antes e depois",
       playLabel: "Comparar",
     },
@@ -349,7 +349,7 @@ export const cases: readonly CaseStudy[] = [
       `${emmanuel}/home-claro-2612b.webp`,
       "Tela inicial do redesign do site de Emmanuel Nascimento"
     ),
-    og: `${emmanuel}/og-0712b.jpg`,
+    og: `${emmanuel}/og-0712c.jpg`,
     captured: "05 e 07/12/2026",
     home: {
       ...desktop(
@@ -361,13 +361,13 @@ export const cases: readonly CaseStudy[] = [
     mobile: phone(`${emmanuel}/home-celular-2612b.webp`, "Site de Emmanuel Nascimento no celular"),
     tour: [
       {
-        src: `${emmanuel}/redesign-poster-0712.webp`,
-        video: `${emmanuel}/redesign-0712.mp4`,
-        small: `${emmanuel}/redesign-960-0712.mp4`,
+        src: `${emmanuel}/redesign-poster-0712b.webp`,
+        video: `${emmanuel}/redesign-0712b.mp4`,
+        small: `${emmanuel}/redesign-960-0712b.mp4`,
         width: 1920,
         height: 844,
         label: "Antes e depois",
-        text: "Da primeira versão em cartões simples para o redesign editorial atual.",
+        text: "Do site antigo para o redesign editorial atual.",
         alt: "Comparação antes e depois da tela inicial do site de Emmanuel Nascimento",
       },
       screen(
@@ -400,10 +400,10 @@ export const cases: readonly CaseStudy[] = [
       },
     ],
     before: {
-      src: `${emmanuel}/antes-home-0712.webp`,
+      src: `${emmanuel}/antes-home-0712b.webp`,
       width: 1425,
       height: 900,
-      alt: "Primeira versão do site de Emmanuel Nascimento, antes do redesign editorial",
+      alt: "Site antigo de Emmanuel Nascimento, antes do redesign editorial",
     },
   },
 ];
