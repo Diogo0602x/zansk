@@ -32,8 +32,8 @@ export function CaseStage({ items }: CaseStageProps) {
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const reducedMotion = usePrefersReducedMotion();
   const active = items[index];
-  // Só a maquete tem camadas sobrepostas; as capturas aparecem inteiras, lado a lado.
-  const layered = Boolean(active.main.video);
+  // Só a maquete tem camadas sobrepostas; os outros aparecem inteiros, lado a lado.
+  const layered = Boolean(active.main.layered);
 
   // Profundidade na rolagem: a tela da frente sobe mais rápido que a de trás.
   useEffect(() => {

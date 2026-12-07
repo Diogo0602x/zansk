@@ -1,4 +1,4 @@
-// Fonte de cada informação: repositórios dos cases e capturas feitas em 05/12/2026.
+// Fonte de cada informação: repositórios dos cases e capturas feitas em 05 e 07/12/2026.
 // Antes de editar, releia ai-context/03-cases-e-conteudo.md.
 
 export type CaseSlug = "villa-paraiso" | "emmanuel-nascimento" | "o-cinzento";
@@ -18,6 +18,10 @@ export interface Screen extends Shot {
   /** Mesma gravação enquadrada em pé (4:5), para telas estreitas. */
   readonly portrait?: { readonly src: string; readonly video: string };
   readonly label: string;
+  /** Nome do botão que retoma o vídeo. */
+  readonly playLabel?: string;
+  /** Tela sobreposta e painéis em camadas no palco; só a maquete usa. */
+  readonly layered?: boolean;
 }
 
 /** Uma tela do percurso mostrado na pilha de vidro da home. */
@@ -46,6 +50,12 @@ export interface CaseStudy {
   /** `false` enquanto o domínio mostrar outra versão. */
   readonly newVersionOnline: boolean;
   readonly main: Screen;
+  /** Captura parada que representa o case nas listas. */
+  readonly cover: Shot;
+  /** Imagem 1200×630 de compartilhamento da página do case. */
+  readonly og: string;
+  /** Datas das capturas mostradas na página. */
+  readonly captured: string;
   readonly home: Shot & { readonly label: string };
   readonly mobile: Shot;
   readonly gallery: readonly (Shot & { readonly caption: string })[];
@@ -92,7 +102,7 @@ export const cases: readonly CaseStudy[] = [
     features: [
       {
         title: "Maquete 3D do terreno",
-        text: "As 138 glebas em nove setores, com seleção, comparação de até 3 chácaras e passeio guiado.",
+        text: "As 138 glebas em nove setores, com seleção, comparação de até 3 chácaras, passeio guiado e a área reservada, com represa e casa da sede.",
       },
       {
         title: "Abertura com paisagens reais",
@@ -111,39 +121,43 @@ export const cases: readonly CaseStudy[] = [
     url: "https://www.villaparaiso.com.br/",
     newVersionOnline: true,
     main: {
-      src: `${villa}/maquete-poster-2612hd.webp`,
-      video: `${villa}/maquete-giro-2612hd.mp4`,
+      src: `${villa}/maquete-poster-0712.webp`,
+      video: `${villa}/maquete-giro-0712.mp4`,
       portrait: {
-        src: `${villa}/maquete-poster-retrato-2612hd.webp`,
-        video: `${villa}/maquete-giro-retrato-2612hd.mp4`,
+        src: `${villa}/maquete-poster-retrato-0712.webp`,
+        video: `${villa}/maquete-giro-retrato-0712.mp4`,
       },
+      layered: true,
       width: 1920,
       height: 844,
       alt: "Maquete 3D da Villa Paraíso, com os setores coloridos, a BR-060 e os pontos de referência",
       label: "Maquete 3D",
     },
+    cover: desktop(`${villa}/home-desktop-0712.webp`, "Abertura do site da Villa Paraíso"),
+    og: `${villa}/og-0712.jpg`,
+    captured: "07/12/2026",
     home: {
       ...desktop(
-        `${villa}/home-desktop-2612c.webp`,
+        `${villa}/home-desktop-0712.webp`,
         "Tela inicial da Villa Paraíso: paisagem do Cerrado com o título “Seu lugar entre o Cerrado e o horizonte”"
       ),
       label: "Tela inicial",
     },
     mobile: phone(
-      `${villa}/home-celular-2612c.webp`,
+      `${villa}/home-celular-0712.webp`,
       "Tela inicial da Villa Paraíso no celular, com miniaturas de paisagens"
     ),
     tour: [
       screen(
-        `${villa}/home-desktop-2612c.webp`,
+        `${villa}/home-desktop-0712.webp`,
         "Abertura",
         "Paisagem real em tela cheia, com a maquete a um toque.",
         "Abertura do novo site da Villa Paraíso, com a paisagem do Cerrado"
       ),
       {
-        src: `${villa}/maquete-poster-2612hd.webp`,
-        video: `${villa}/maquete-giro-2612hd.mp4`,
-        small: `${villa}/maquete-giro-960-2612.mp4`,
+        src: `${villa}/maquete-poster-0712.webp`,
+        video: `${villa}/maquete-giro-0712.mp4`,
+        small: `${villa}/maquete-giro-960-0712.mp4`,
         width: 1920,
         height: 844,
         label: "Maquete 3D",
@@ -151,18 +165,18 @@ export const cases: readonly CaseStudy[] = [
         alt: "Maquete 3D girando, com os setores coloridos e a BR-060",
       },
       handset(
-        `${villa}/home-celular-2612c.webp`,
+        `${villa}/home-celular-0712.webp`,
         "A abertura pensada para a tela do celular.",
         "Abertura da Villa Paraíso no celular"
       ),
     ],
     gallery: [
       {
-        ...desktop(`${villa}/home-desktop-2612c.webp`, "Abertura do novo site da Villa Paraíso"),
+        ...desktop(`${villa}/home-desktop-0712.webp`, "Abertura do novo site da Villa Paraíso"),
         caption: "Abertura em tela cheia, com a maquete a um toque.",
       },
       {
-        src: `${villa}/maquete-2612hd.webp`,
+        src: `${villa}/maquete-0712.webp`,
         width: 2400,
         height: 1055,
         alt: "Vista aberta da maquete 3D com o entorno da fazenda",
@@ -221,12 +235,23 @@ export const cases: readonly CaseStudy[] = [
     url: "https://www.ocinzento.com.br/",
     newVersionOnline: true,
     main: {
-      ...desktop(
-        `${cinzento}/estante-3d-2612.webp`,
-        "Estante 3D do site O Cinzento com a capa do livro Deus no Comando"
-      ),
+      src: `${cinzento}/estante-poster-0712.webp`,
+      video: `${cinzento}/estante-giro-0712.mp4`,
+      portrait: {
+        src: `${cinzento}/estante-poster-retrato-0712.webp`,
+        video: `${cinzento}/estante-giro-retrato-0712.mp4`,
+      },
+      width: 1920,
+      height: 844,
+      alt: "Estante 3D do site O Cinzento: o livro Deus no Comando girando",
       label: "Estante 3D",
     },
+    cover: desktop(
+      `${cinzento}/estante-3d-2612.webp`,
+      "Estante 3D do site O Cinzento com a capa do livro Deus no Comando"
+    ),
+    og: `${cinzento}/og-0712.jpg`,
+    captured: "05 e 07/12/2026",
     home: {
       ...desktop(
         `${cinzento}/home-2612b.webp`,
@@ -242,12 +267,16 @@ export const cases: readonly CaseStudy[] = [
         "Homilia e evangelho do dia já na entrada.",
         "Abertura do site do Pe. Cássio Dalpiaz, com uma biblioteca ao fundo"
       ),
-      screen(
-        `${cinzento}/estante-3d-2612.webp`,
-        "Livros em 360°",
-        "Cada livro gira para mostrar capa e verso.",
-        "Estante 3D com o livro Deus no Comando"
-      ),
+      {
+        src: `${cinzento}/estante-poster-0712.webp`,
+        video: `${cinzento}/estante-giro-0712.mp4`,
+        small: `${cinzento}/estante-giro-960-0712.mp4`,
+        width: 1920,
+        height: 844,
+        label: "Livros em 360°",
+        text: "Cada livro gira para mostrar capa e verso.",
+        alt: "Estante 3D com o livro Deus no Comando girando",
+      },
       handset(
         `${cinzento}/home-celular-2612b.webp`,
         "A leitura do dia também no celular.",
@@ -304,12 +333,24 @@ export const cases: readonly CaseStudy[] = [
     url: "https://www.emmanuelnascimentoadv.com.br/",
     newVersionOnline: true,
     main: {
-      ...desktop(
-        `${emmanuel}/home-claro-2612b.webp`,
-        "Tela inicial do site de Emmanuel Nascimento no tema claro"
-      ),
-      label: "Tema claro",
+      src: `${emmanuel}/temas-poster-0712.webp`,
+      video: `${emmanuel}/temas-0712.mp4`,
+      portrait: {
+        src: `${emmanuel}/temas-poster-retrato-0712.webp`,
+        video: `${emmanuel}/temas-retrato-0712.mp4`,
+      },
+      width: 1920,
+      height: 844,
+      alt: "Tela inicial do site de Emmanuel Nascimento passando do tema escuro ao claro",
+      label: "Claro e escuro",
+      playLabel: "Tocar",
     },
+    cover: desktop(
+      `${emmanuel}/home-claro-2612b.webp`,
+      "Tela inicial do site de Emmanuel Nascimento no tema claro"
+    ),
+    og: `${emmanuel}/og-0712.jpg`,
+    captured: "05 e 07/12/2026",
     home: {
       ...desktop(
         `${emmanuel}/home-escuro-2612b.webp`,
@@ -319,12 +360,16 @@ export const cases: readonly CaseStudy[] = [
     },
     mobile: phone(`${emmanuel}/home-celular-2612b.webp`, "Site de Emmanuel Nascimento no celular"),
     tour: [
-      screen(
-        `${emmanuel}/home-claro-2612b.webp`,
-        "Tela inicial",
-        "Nome, OAB e contato logo na abertura.",
-        "Tela inicial do site de Emmanuel Nascimento no tema claro"
-      ),
+      {
+        src: `${emmanuel}/temas-poster-0712.webp`,
+        video: `${emmanuel}/temas-0712.mp4`,
+        small: `${emmanuel}/temas-960-0712.mp4`,
+        width: 1920,
+        height: 844,
+        label: "Tela inicial",
+        text: "Nome, OAB e contato logo na abertura, nos dois temas.",
+        alt: "Tela inicial do site de Emmanuel Nascimento nos temas escuro e claro",
+      },
       screen(
         `${emmanuel}/areas-2612.webp`,
         "Áreas de atuação",

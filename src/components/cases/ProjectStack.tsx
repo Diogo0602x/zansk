@@ -206,7 +206,7 @@ export function ProjectStack({ items, heading, fallback }: ProjectStackProps) {
     return () => observer.disconnect();
   }, [enhanced]);
 
-  // A maquete só baixa e toca quando é a tela da frente e a pilha está visível.
+  // Cada vídeo só baixa e toca quando é a tela da frente e a pilha está visível.
   useEffect(() => {
     videos.current.forEach((video, i) => {
       if (i === index && inView && !paused) void video.play().catch(() => {});
@@ -330,7 +330,7 @@ export function ProjectStack({ items, heading, fallback }: ProjectStackProps) {
               {active.step.video ? (
                 <button type="button" onClick={() => setPaused(!paused)}>
                   {paused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
-                  <span className="sr-only">{paused ? "Girar" : "Pausar"} a maquete</span>
+                  <span className="sr-only">{paused ? "Tocar" : "Pausar"} o vídeo</span>
                 </button>
               ) : null}
             </div>

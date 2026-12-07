@@ -67,8 +67,8 @@ export function CaseScene({ item, position, headingLevel: Heading = "h3" }: Case
         <div className="relative min-h-[15rem] sm:min-h-[20rem]">
           <div className="absolute inset-0 overflow-hidden rounded-[1.5rem] border border-white/20">
             <Image
-              src={item.slug === "villa-paraiso" ? item.home.src : item.main.src}
-              alt={item.slug === "villa-paraiso" ? item.home.alt : item.main.alt}
+              src={item.cover.src}
+              alt={item.cover.alt}
               fill
               quality={85}
               sizes="(min-width: 1024px) 740px, 100vw"

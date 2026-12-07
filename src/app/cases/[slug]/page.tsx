@@ -9,6 +9,7 @@ import { ArrowIcon, WhatsAppLink } from "@/components/ui/Actions";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScreenFrame } from "@/components/ui/ScreenFrame";
 import { cases, getCase, toneClasses } from "@/constants/cases";
+import { site } from "@/constants/site";
 import { cn } from "@/lib/utils";
 
 interface CasePageProps {
@@ -28,6 +29,14 @@ export async function generateMetadata({ params }: CasePageProps): Promise<Metad
     title: `${item.name}: ${item.kind}`,
     description: item.summary,
     alternates: { canonical: `/cases/${item.slug}` },
+    openGraph: {
+      type: "website",
+      locale: "pt_BR",
+      siteName: site.name,
+      url: `/cases/${item.slug}`,
+      images: [{ url: item.og, width: 1200, height: 630, alt: `${item.name}: ${item.kind}` }],
+    },
+    twitter: { card: "summary_large_image", images: [item.og] },
   };
 }
 
@@ -95,7 +104,7 @@ export default async function CasePage({ params }: CasePageProps) {
             Telas do projeto
           </h2>
           <p className={cn("mb-10 text-sm font-semibold", tone.accent)}>
-            Capturas reais, feitas em 05/12/2026.
+            Capturas reais, feitas em {item.captured}.
           </p>
           <div className="grid items-start gap-6 lg:grid-cols-[1fr_17rem]">
             <ul className="grid gap-6">

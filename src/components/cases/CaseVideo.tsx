@@ -15,7 +15,7 @@ interface CaseVideoProps {
 }
 
 /**
- * Gravação sem som da maquete, em moldura de vidro. Toca só quando está na tela,
+ * Vídeo sem som de um case, em moldura de vidro. Toca só quando está na tela,
  * pode ser pausada e fica parada para quem pede movimento reduzido.
  */
 export function CaseVideo({ screen, title = screen.label, className }: CaseVideoProps) {
@@ -48,7 +48,7 @@ export function CaseVideo({ screen, title = screen.label, className }: CaseVideo
   };
 
   return (
-    <figure className={cn("glass frame mx-auto max-w-6xl", className)}>
+    <figure data-video className={cn("glass frame mx-auto max-w-6xl", className)}>
       <figcaption className="flex min-h-11 items-center justify-between gap-3 pb-1.5 pl-2 text-[0.8rem] font-semibold">
         <span>{title}</span>
         <button
@@ -57,8 +57,8 @@ export function CaseVideo({ screen, title = screen.label, className }: CaseVideo
           className="flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-silver-deep hover:bg-white/80"
         >
           {playing ? <FaPause aria-hidden="true" /> : <FaPlay aria-hidden="true" />}
-          {playing ? "Pausar" : "Girar"}
-          <span className="sr-only"> a maquete</span>
+          {playing ? "Pausar" : (screen.playLabel ?? "Girar")}
+          <span className="sr-only"> o vídeo</span>
         </button>
       </figcaption>
       <div className="frame-screen aspect-[4/5] sm:aspect-[1920/844]">

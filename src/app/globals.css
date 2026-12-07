@@ -336,6 +336,17 @@
   aspect-ratio: 1424 / 900;
 }
 
+/* Com vídeo, o quadro segue a proporção da gravação: em pé no celular. */
+.stage-flat .stage-main[data-video] .frame-screen {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 640px) {
+  .stage-flat .stage-main[data-video] .frame-screen {
+    aspect-ratio: 1920 / 844;
+  }
+}
+
 .stage-flat .stage-front {
   position: relative;
   left: auto;
